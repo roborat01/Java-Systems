@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
-import { examples, lessonPath, upcomingTopics } from './lessons/running-java';
+import { lessonPath, lessons } from './lessons/catalog';
+import type { Lesson as LessonContent } from './lessons/types';
 import './styles.css';
 
 function CopyButton({ value, label }: { value: string; label: string }) {
@@ -30,7 +31,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 }
 
 function JavaSource({ source }: { source: string }) {
-  const tokens = source.split(/("[^"\n]*"|\b(?:public|class|static|void|if|return)\b|\b(?:String|System)\b)/g);
+  const tokens = source.split(/("[^"\n]*"|\b(?:public|private|final|class|static|void|if|return|switch|case|default|for|boolean|double|int|try|catch|throw|new|this|interface|implements|extends|super|record|import|package|true|false|null|String|System)\b)/g);
 
   return tokens.map((token, index) => {
     if (index % 2 === 0) return token;
@@ -57,70 +58,117 @@ function CodePanel({ label, value, java = false }: { label: string; value: strin
   );
 }
 
-function TopicList() {
+function TopicList({ currentSlug }: { currentSlug?: string }) {
   return (
     <aside className="curriculum" id="topics">
       <nav aria-labelledby="topics-heading">
         <h2 id="topics-heading">Topics</h2>
-        <a className="current-topic" href={lessonPath} aria-current="page">
-          <span className="topic-marker" aria-hidden="true" />
-          Running Java
-          <span className="topic-arrow" aria-hidden="true">›</span>
-        </a>
-        <p className="upcoming-label">Upcoming</p>
-        <ul className="topic-list">
-          {upcomingTopics.map((topic) => <li key={topic}>{topic}</li>)}
+        <ul className="lesson-links">
+          {lessons.map(({ slug, title }) => (
+            <li key={slug}>
+              <a href={lessonPath(slug)} aria-current={slug === currentSlug ? 'page' : undefined}>
+                <span className="topic-marker" aria-hidden="true" />
+                {title}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </aside>
   );
 }
 
-function Lesson() {
+function JdkSetup() {
+  return (
+    <>
+      <p>
+        Install a <a href="https://adoptium.net/temurin/releases/?version=21">Java Development Kit (JDK), version 21 or newer</a> for your operating system.
+        The JDK includes <code>javac</code>, the compiler, and <code>java</code>, the launcher that runs your compiled program.
+      </p>
+      <p>Open a new terminal and check that both tools are available.</p>
+      <CodePanel label="Terminal" value={'java -version\njavac -version'} />
+      <div className="setup-note">
+        <p>If a command is missing, check that your JDK’s <code>bin</code> directory is on your <code>PATH</code>, then reopen the terminal.</p>
+        <a href="https://dev.java/learn/getting-started/">Read the Java setup guide <span aria-hidden="true">↗</span></a>
+      </div>
+    </>
+  );
+}
+
+function MavenSetup() {
+  return (
+    <>
+      <p>
+        Install <a href="https://maven.apache.org/install.html">Apache Maven</a> and a <a href="/lessons/running-java#jdk-setup">JDK</a> of version 21 or newer.
+        Get the course repository and open its Maven project.
+      </p>
+      <CodePanel
+        label="Terminal"
+        value={'git clone https://github.com/roborat01/Java-Systems.git\ncd Java-Systems/examples/task-model\nmvn -version'}
+      />
+      <p>If you already have the course repository, open <code>examples/task-model</code> in your local copy and run <code>mvn -version</code>. Check that it reports Java 21 or newer.</p>
+      <p>
+        The project’s <code>pom.xml</code> tells Maven to compile for Java 21 and use JUnit for tests.
+        Maven compiles code from <code>src/main/java</code> and runs tests from <code>src/test/java</code>.
+        The first test run downloads the project’s dependencies.
+      </p>
+      <a href="https://github.com/roborat01/Java-Systems/tree/main/examples/task-model">View the example project on GitHub <span aria-hidden="true">↗</span></a>
+    </>
+  );
+}
+
+function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: LessonContent }) {
+  const setup = lesson.slug === 'running-java'
+    ? { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }
+    : lesson.slug === 'maven-and-junit'
+      ? { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }
+      : undefined;
+  const firstExample = lesson.examples[0];
+  const previewCommand = firstExample.commands.split('\n').at(-1);
+  const previewOutput = firstExample.output.split('\n')[0];
+
   return (
     <main id="main-content">
       <div className="lesson-hero">
         <div>
-          <p className="eyebrow">Getting started</p>
-          <h1>Running Java</h1>
-          <p className="hero-description">Set up your JDK, run a Java program, and pass input from the command line.</p>
+          <p className="eyebrow">{lesson.category}</p>
+          <h1>{lesson.title}</h1>
+          <p className="hero-description">{lesson.description}</p>
         </div>
         <div className="hero-terminal" aria-label="Example terminal output">
           <div className="terminal-bar"><span /><span /><span /> <span>Terminal</span></div>
           <div className="terminal-screen">
-            <code><span>$</span> java HelloWorld</code>
-            <code>Hello, Java!</code>
+            <code><span>$</span> {previewCommand}</code>
+            <code>{previewOutput}</code>
           </div>
         </div>
       </div>
 
       <nav className="lesson-nav" aria-label="On this page">
         <span>On this page</span>
-        <a href="#jdk-setup">Set up your JDK</a>
-        {examples.map((example) => <a key={example.id} href={`#${example.id}`}>{example.title}</a>)}
+        {setup && <a href={`#${setup.id}`}>{setup.title}</a>}
+        {lesson.examples.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
       </nav>
 
-      <section className="lesson-section" id="jdk-setup" aria-labelledby="jdk-title">
-        <h2 id="jdk-title">Set up your JDK</h2>
-        <p>
-          Install a <a href="https://adoptium.net/temurin/releases/?version=21">Java Development Kit (JDK), version 21 or newer</a> for your operating system.
-          The JDK includes <code>javac</code>, the compiler, and <code>java</code>, the launcher that runs your compiled program.
-        </p>
-        <p>Open a new terminal and check that both tools are available.</p>
-        <CodePanel label="Terminal" value={'java -version\njavac -version'} />
-        <div className="setup-note">
-          <p>If a command is missing, check that your JDK’s <code>bin</code> directory is on your <code>PATH</code>, then reopen the terminal.</p>
-          <a href="https://dev.java/learn/getting-started/">Read the Java setup guide <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
+      {setup && (
+        <section className="lesson-section" id={setup.id} aria-labelledby={`${setup.id}-title`}>
+          <h2 id={`${setup.id}-title`}>{setup.title}</h2>
+          {setup.content}
+        </section>
+      )}
 
-      {examples.map((example, index) => (
+      {lesson.examples.map((example, index) => (
         <section key={example.id} className="lesson-section" id={example.id} aria-labelledby={`${example.id}-title`}>
           <p className="eyebrow">Example {index + 1}</p>
           <h2 id={`${example.id}-title`}>{example.title}</h2>
           <p>{example.description}</p>
-          <CodePanel label={example.filename} value={example.source} java />
+          {example.files.map(({ filename, source }) => (
+            <CodePanel key={filename} label={filename} value={source.trimEnd()} java />
+          ))}
           <h3>Run it in your terminal</h3>
+          {!setup && (
+            <p>Save the code with the filename shown above. Run these commands from the directory containing that file.</p>
+          )}
           <CodePanel label="Terminal" value={example.commands} />
           <div className="output">
             <span>Expected output</span>
@@ -129,15 +177,22 @@ function Lesson() {
           <p>{example.note}</p>
         </section>
       ))}
-      <footer className="lesson-footer"><a href="#topics">Back to topics <span aria-hidden="true">↑</span></a></footer>
+      <footer className="lesson-footer">
+        <a href="#topics">Back to topics <span aria-hidden="true">↑</span></a>
+        {nextLesson && (
+          <a href={lessonPath(nextLesson.slug)}>Next: {nextLesson.title} <span aria-hidden="true">→</span></a>
+        )}
+      </footer>
     </main>
   );
 }
 
-function App() {
-  const pathname = window.location.pathname.replace(/\/$/, '') || '/';
-  const isLesson = pathname === '/' || pathname === lessonPath;
+const pathname = window.location.pathname.replace(/\/$/, '') || '/';
+const lessonIndex = pathname === '/' ? 0 : lessons.findIndex(({ slug }) => lessonPath(slug) === pathname);
+const currentLesson = lessons[lessonIndex];
+document.title = `${currentLesson?.title ?? 'Lesson not found'} | Java Systems`;
 
+function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to lesson</a>
@@ -151,11 +206,11 @@ function App() {
         </div>
       </header>
       <div className="layout">
-        <TopicList />
-        {isLesson ? <Lesson /> : (
+        <TopicList currentSlug={currentLesson?.slug} />
+        {currentLesson ? <Lesson lesson={currentLesson} nextLesson={lessons[lessonIndex + 1]} /> : (
           <main id="main-content" className="missing-lesson">
             <h1>Lesson not found</h1>
-            <p><a href={lessonPath}>Go to Running Java</a></p>
+            <p><a href={lessonPath(lessons[0].slug)}>Go to Running Java</a></p>
           </main>
         )}
       </div>

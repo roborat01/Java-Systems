@@ -2,3 +2,4 @@ node_modules/
 dist/
 .vercel/
 *.class
+examples/task-model/target/

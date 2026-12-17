@@ -1,6 +1,6 @@
 # Java Systems
 
-A Java lesson app for frontend developers. The first lesson covers installing a JDK, compiling code, running a class, and passing command-line arguments.
+A Java lesson app for frontend developers. Start by setting up Java, then learn the language, object-oriented programming, and unit testing through task-tracker examples.
 
 ## Run the site locally
 
@@ -26,7 +26,18 @@ javac Greet.java
 java Greet Maya
 ```
 
-The programs print `Hello, Java!` and `Hello, Maya!`, respectively. The site imports these same source files for its code samples.
+The programs print `Hello, Java!` and `Hello, Maya!`, respectively. The site imports these same source files for its code samples. The core Java and object-oriented lessons list the commands and expected output for each additional example.
+
+## Run the task-model unit tests
+
+Install [Apache Maven](https://maven.apache.org/install.html) and check that `mvn -version` reports Java 21 or newer. From the repository root, run:
+
+```sh
+cd examples/task-model
+mvn test
+```
+
+The four tests check task completion, title normalization, and rejection of blank and missing titles. The Maven and JUnit lesson shows the project code and commands for running each test class independently.
 
 ## Deploy to Vercel
 
