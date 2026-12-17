@@ -43,6 +43,8 @@ The four tests check task completion, title normalization, and rejection of blan
 
 The [standalone task tracker](examples/task-tracker/README.md) runs locally with mock data. Its [HTTP contract](examples/task-tracker/API.md) defines the requests and responses the plain Java and Spring Boot backends will share.
 
+To use the tracker with the [plain Java API](examples/task-api/README.md), run the backend and switch the frontend to API mode. The lesson at `/lessons/react-and-plain-java` includes separate downloads, quick start instructions, and terminal examples. The lesson site builds the ZIPs from the current source when you run `npm run dev` or `npm run build`.
+
 ## Deploy to Vercel
 
 1. Commit and push the project to the remote repository.

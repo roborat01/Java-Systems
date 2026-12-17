@@ -204,6 +204,19 @@ pre code { font: inherit; }
 
 .setup-note p:not(.eyebrow) { margin: 0 0 5px; }
 .setup-note a { font-size: .87rem; }
+.project-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+.project-downloads a {
+  flex: 1 1 205px;
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid #d3e3d1;
+  border-radius: 8px;
+  background: #e9f2e5;
+  text-decoration: none;
+}
+.project-downloads a:hover { background: #dcebd8; }
+.project-downloads a > span { font-size: .82rem; }
 .output { margin-bottom: 14px; }
 .output > span { color: var(--green); }
 .output pre { margin-top: 4px; }

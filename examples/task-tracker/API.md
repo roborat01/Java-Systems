@@ -49,6 +49,8 @@ Task responses and application errors use JSON. Write requests must have a JSON 
 | 400 | `INVALID_COMPLETE` | The PATCH body is missing `complete` or its value is anything other than the boolean `true`. |
 | 400 | `INVALID_ID` | A PATCH path contains an ID segment that is not a positive decimal integer in the 32-bit range. |
 | 404 | `TASK_NOT_FOUND` | A PATCH targets a valid ID with no matching task. |
+| 404 | `ROUTE_NOT_FOUND` | The request path matches neither tasks route. |
+| 405 | `METHOD_NOT_ALLOWED` | The route exists but does not support this HTTP method. The response includes an `Allow` header. |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | A write request lacks an `application/json` content type. A charset parameter is accepted. |
 
 For PATCH, check the ID first. For both write methods, check the content type, parse the JSON, and validate the fields in that order. For PATCH, look up the task after validating the body. The client displays the server’s error message when available.

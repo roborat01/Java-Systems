@@ -23,4 +23,15 @@ Mock tasks live in memory. Reloading or switching scenarios resets the data.
 
 ## Connect a Java backend
 
-When a backend implementing the [API contract](API.md) is running, copy `.env.example` to `.env.local` and set `VITE_TASK_DATA_SOURCE=api`. The default API address is `http://localhost:8080`. Set `VITE_TASK_API_BASE_URL` if you run it elsewhere, then restart the dev server or rebuild the app. The URL is public frontend configuration. [Vite environment and mode guide](https://vite.dev/guide/env-and-mode)
+Start the plain Java backend in its own terminal by following the README in the backend download. Open [localhost:8080/api/tasks](http://localhost:8080/api/tasks) to check that it responds.
+
+In the React project, copy `.env.example` to `.env.local` and set:
+
+```dotenv
+VITE_TASK_DATA_SOURCE=api
+VITE_TASK_API_BASE_URL=http://localhost:8080
+```
+
+Restart the dev server or rebuild the app so it picks up the settings. The header should say **Java API**. Add and complete a task, then refresh to confirm the running backend still has it. The URL is public frontend configuration. [Vite environment and mode guide](https://vite.dev/guide/env-and-mode)
+
+Both Java implementations use the same [API contract](API.md).

@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/build-example-downloads.mjs && vite",
+    "build": "tsc --noEmit && node scripts/build-example-downloads.mjs && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -15,6 +15,7 @@
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "fflate": "^0.8.2",
     "typescript": "~5.9.3",
     "vite": "^8.0.0"
   },

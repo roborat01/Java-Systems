@@ -117,12 +117,39 @@ function MavenSetup() {
   );
 }
 
+function PlainJavaSetup() {
+  return (
+    <>
+      <p>Extract both ZIPs. Each has its own README and the same API contract.</p>
+      <div className="project-downloads">
+        <a href="/downloads/task-tracker.zip" download>
+          <strong>React frontend</strong><span>Source ZIP <span aria-hidden="true">↓</span></span>
+        </a>
+        <a href="/downloads/task-api.zip" download>
+          <strong>Plain Java backend</strong><span>Source ZIP <span aria-hidden="true">↓</span></span>
+        </a>
+      </div>
+      <h3>Start the Java API</h3>
+      <p>Open the extracted <code>task-api</code> directory in a terminal. Use <a href="/lessons/running-java#jdk-setup">JDK 21 or newer</a> and <a href="https://maven.apache.org/install.html">Maven</a>.</p>
+      <CodePanel label="Terminal" value={'mvn package\njava -jar target/task-api.jar'} />
+      <p>Leave the process running. Open <a href="http://localhost:8080/api/tasks">localhost:8080/api/tasks</a> to check that it returns an empty array.</p>
+      <h3>Start the React tracker</h3>
+      <p>In a second terminal, open <code>task-tracker</code> with Node.js 22.12 or newer in the Node 22 release line, or Node.js 24 or newer. Create <code>.env.local</code> in that directory with these values.</p>
+      <CodePanel label=".env.local" value={'VITE_TASK_DATA_SOURCE=api\nVITE_TASK_API_BASE_URL=http://localhost:8080'} />
+      <CodePanel label="Terminal" value={'npm ci\nnpm run dev'} />
+      <p>Open <a href="http://localhost:5174">localhost:5174</a> and check that the header says <strong>Java API</strong>. In the terminal examples below, use <code>curl.exe</code> if Windows PowerShell treats <code>curl</code> as an alias.</p>
+    </>
+  );
+}
+
+const lessonSetups = new Map([
+  ['running-java', { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }],
+  ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
+  ['react-and-plain-java', { id: 'local-setup', title: 'Download and run the apps', content: <PlainJavaSetup /> }],
+]);
+
 function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: LessonContent }) {
-  const setup = lesson.slug === 'running-java'
-    ? { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }
-    : lesson.slug === 'maven-and-junit'
-      ? { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }
-      : undefined;
+  const setup = lessonSetups.get(lesson.slug);
   const firstExample = lesson.examples[0];
   const previewCommand = firstExample.commands.split('\n').at(-1);
   const previewOutput = firstExample.output.split('\n')[0];
@@ -163,7 +190,7 @@ function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: Le
           <h2 id={`${example.id}-title`}>{example.title}</h2>
           <p>{example.description}</p>
           {example.files.map(({ filename, source }) => (
-            <CodePanel key={filename} label={filename} value={source.trimEnd()} java />
+            <CodePanel key={filename} label={filename} value={source.trimEnd()} java={filename.endsWith('.java')} />
           ))}
           <h3>Run it in your terminal</h3>
           {!setup && (
