@@ -23,7 +23,7 @@ Mock tasks live in memory. Reloading or switching scenarios resets the data.
 
 ## Connect a Java backend
 
-Start the plain Java backend in its own terminal by following the README in the backend download. Open [localhost:8080/api/tasks](http://localhost:8080/api/tasks) to check that it responds.
+Start either the plain Java or the Spring Boot backend in its own terminal by following the README in that backend’s download. Open [localhost:8080/api/tasks](http://localhost:8080/api/tasks) to check that it responds. Run one backend at a time because both use port 8080.
 
 In the React project, copy `.env.example` to `.env.local` and set:
 

@@ -45,6 +45,8 @@ The [standalone task tracker](examples/task-tracker/README.md) runs locally with
 
 To use the tracker with the [plain Java API](examples/task-api/README.md), run the backend and switch the frontend to API mode. The lesson at `/lessons/react-and-plain-java` includes separate downloads, quick start instructions, and terminal examples. The lesson site builds the ZIPs from the current source when you run `npm run dev` or `npm run build`.
 
+The [Spring Boot API](examples/task-api-spring/README.md) uses the same frontend configuration. Start either backend on port 8080 and run `node scripts/check-task-api.mjs` against a fresh instance to check the shared contract. The lesson at `/lessons/react-and-spring-boot` includes the Spring Boot download and walks through switching servers.
+
 ## Deploy to Vercel
 
 1. Commit and push the project to the remote repository.

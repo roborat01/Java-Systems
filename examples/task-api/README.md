@@ -22,3 +22,5 @@ Open a separate terminal in the React download. Copy `.env.example` to `.env.loc
 Add a task and mark it done. Open the browser’s Network panel to see the list request, the POST that adds the task, and the PATCH that completes it. Refresh the React page to confirm that tasks still come from the running Java process.
 
 Run `mvn test` to exercise the HTTP contract without launching the packaged app.
+
+The download also contains `check-task-api.mjs`, the same HTTP checker included with the Spring Boot backend. Start a fresh backend and run `node check-task-api.mjs` from the extracted download in a second terminal. The checks create two tasks, so restart the backend before running them again. In the course repository, the checker is at [scripts/check-task-api.mjs](../../scripts/check-task-api.mjs).

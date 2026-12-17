@@ -117,17 +117,21 @@ function MavenSetup() {
   );
 }
 
+function ProjectDownload({ title, filename }: { title: string; filename: string }) {
+  return (
+    <a href={`/downloads/${filename}`} download>
+      <strong>{title}</strong><span>Source ZIP <span aria-hidden="true">↓</span></span>
+    </a>
+  );
+}
+
 function PlainJavaSetup() {
   return (
     <>
       <p>Extract both ZIPs. Each has its own README and the same API contract.</p>
       <div className="project-downloads">
-        <a href="/downloads/task-tracker.zip" download>
-          <strong>React frontend</strong><span>Source ZIP <span aria-hidden="true">↓</span></span>
-        </a>
-        <a href="/downloads/task-api.zip" download>
-          <strong>Plain Java backend</strong><span>Source ZIP <span aria-hidden="true">↓</span></span>
-        </a>
+        <ProjectDownload title="React frontend" filename="task-tracker.zip" />
+        <ProjectDownload title="Plain Java backend" filename="task-api.zip" />
       </div>
       <h3>Start the Java API</h3>
       <p>Open the extracted <code>task-api</code> directory in a terminal. Use <a href="/lessons/running-java#jdk-setup">JDK 21 or newer</a> and <a href="https://maven.apache.org/install.html">Maven</a>.</p>
@@ -142,10 +146,42 @@ function PlainJavaSetup() {
   );
 }
 
+function SpringBootSetup() {
+  return (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="React frontend" filename="task-tracker.zip" />
+        <ProjectDownload title="Spring Boot backend" filename="task-api-spring.zip" />
+      </div>
+      <p>If the plain Java server is running, stop it with <kbd>Ctrl+C</kbd> to free port 8080. Use the same JDK and Maven setup from the <a href="/lessons/react-and-plain-java#local-setup">plain Java lesson</a>.</p>
+      <p>Extract the Spring Boot ZIP and open the <code>task-api-spring</code> directory in a terminal.</p>
+      <CodePanel label="Terminal" value={'mvn package\njava -jar target/task-api-spring.jar'} />
+      <p>Keep React in API mode at <code>http://localhost:8080</code>. Refresh <a href="http://localhost:5174">localhost:5174</a>. A fresh Java process starts with an empty list because both servers store tasks in memory.</p>
+
+      <h3>Compare the request flow</h3>
+      <table className="request-comparison">
+        <thead><tr><th scope="col">Step</th><th scope="col">Plain Java</th><th scope="col">Spring Boot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Route</th><td>A handler checks the URL and method.</td><td>Spring MVC matches an annotated controller method.</td></tr>
+          <tr><th scope="row">Read and write JSON</th><td>The handler calls Jackson and writes the response bytes.</td><td>Message converters bind the request body and serialize the returned value.</td></tr>
+          <tr><th scope="row">Validate</th><td>The handler checks the input and writes errors.</td><td>An interceptor checks the ID and content type, the controller validates fields, and advice formats errors.</td></tr>
+          <tr><th scope="row">Store tasks</th><td>The server creates a store and passes it into the handler.</td><td>Spring creates a service and supplies it to the controller constructor.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Run the same checks against either server</h3>
+      <p>Start a fresh backend. In another terminal, run the included checker from your extracted backend folder. The checker adds two tasks. Restart before running it again or comparing the other backend.</p>
+      <CodePanel label="Terminal" value="node check-task-api.mjs" />
+      <p>In the terminal examples below, use <code>curl.exe</code> if Windows PowerShell treats <code>curl</code> as an alias.</p>
+    </>
+  );
+}
+
 const lessonSetups = new Map([
   ['running-java', { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }],
   ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
   ['react-and-plain-java', { id: 'local-setup', title: 'Download and run the apps', content: <PlainJavaSetup /> }],
+  ['react-and-spring-boot', { id: 'spring-setup', title: 'Switch to Spring Boot', content: <SpringBootSetup /> }],
 ]);
 
 function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: LessonContent }) {

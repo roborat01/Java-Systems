@@ -5,6 +5,10 @@ import { zipSync } from 'fflate';
 
 const courseRoot = fileURLToPath(new URL('../', import.meta.url));
 const downloadDir = join(courseRoot, 'public', 'downloads');
+const taskApiFiles = {
+  'API.md': join(courseRoot, 'examples', 'task-tracker', 'API.md'),
+  'check-task-api.mjs': join(courseRoot, 'scripts', 'check-task-api.mjs'),
+};
 const projects = [
   {
     name: 'task-tracker',
@@ -14,7 +18,12 @@ const projects = [
   {
     name: 'task-api',
     files: ['.gitignore', 'README.md', 'pom.xml'],
-    extra: { 'API.md': join(courseRoot, 'examples', 'task-tracker', 'API.md') },
+    extra: taskApiFiles,
+  },
+  {
+    name: 'task-api-spring',
+    files: ['.gitignore', 'README.md', 'pom.xml'],
+    extra: taskApiFiles,
   },
 ];
 
