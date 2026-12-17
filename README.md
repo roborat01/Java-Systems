@@ -39,6 +39,10 @@ mvn test
 
 The four tests check task completion, title normalization, and rejection of blank and missing titles. The Maven and JUnit lesson shows the project code and commands for running each test class independently.
 
+## Run the React task tracker
+
+The [standalone task tracker](examples/task-tracker/README.md) runs locally with mock data. Its [HTTP contract](examples/task-tracker/API.md) defines the requests and responses the plain Java and Spring Boot backends will share.
+
 ## Deploy to Vercel
 
 1. Commit and push the project to the remote repository.
