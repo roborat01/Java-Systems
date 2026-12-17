@@ -177,11 +177,33 @@ function SpringBootSetup() {
   );
 }
 
+function PostgresSetup() {
+  return (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="React frontend" filename="task-tracker.zip" />
+        <ProjectDownload title="PostgreSQL backend" filename="task-api-postgres.zip" />
+      </div>
+      <p>In the extracted backend folder, copy <code>.env.example</code> to <code>.env</code> and set the database password, signing key, and first account credentials. The README includes commands to generate the signing key.</p>
+      <p>Stop any earlier task backend on port 8080 and start Docker Compose. Flyway creates the tables and adds an index for each owner’s task list.</p>
+      <CodePanel label="Terminal" value="docker compose up --build -d" />
+      <p>Check <a href="http://localhost:8080/actuator/health">localhost:8080/actuator/health</a> for an <code>UP</code> status. In the React folder, use this configuration and run <code>npm ci</code> followed by <code>npm run dev</code>.</p>
+      <CodePanel label=".env.local" value={'VITE_TASK_DATA_SOURCE=account-api\nVITE_TASK_API_BASE_URL=http://localhost:8080'} />
+      <h3>Verify persistence and diagnose a failed request</h3>
+      <p>Sign in at <a href="http://localhost:5174">localhost:5174</a>, add a task, and mark it complete. Run <code>docker compose restart api</code> and sign in after refreshing. The completed task remains in PostgreSQL.</p>
+      <p>Try an incorrect password. In the Network panel, find the 401 and copy the <code>X-Request-Id</code> response header. Match it with <code>requestId</code> in the API logs to see the route, status, and duration of that request.</p>
+      <CodePanel label="Terminal" value="docker compose logs --tail=80 api" />
+      <p>The backend README explains how to deploy the container with a managed PostgreSQL database and connect a separate hosted React project on Vercel.</p>
+    </>
+  );
+}
+
 const lessonSetups = new Map([
   ['running-java', { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }],
   ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
   ['react-and-plain-java', { id: 'local-setup', title: 'Download and run the apps', content: <PlainJavaSetup /> }],
   ['react-and-spring-boot', { id: 'spring-setup', title: 'Switch to Spring Boot', content: <SpringBootSetup /> }],
+  ['postgres-and-production', { id: 'postgres-setup', title: 'Run the persistent tracker', content: <PostgresSetup /> }],
 ]);
 
 function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: LessonContent }) {

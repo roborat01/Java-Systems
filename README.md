@@ -47,6 +47,8 @@ To use the tracker with the [plain Java API](examples/task-api/README.md), run t
 
 The [Spring Boot API](examples/task-api-spring/README.md) uses the same frontend configuration. Start either backend on port 8080 and run `node scripts/check-task-api.mjs` against a fresh instance to check the shared contract. The lesson at `/lessons/react-and-spring-boot` includes the Spring Boot download and walks through switching servers.
 
+The [PostgreSQL API](examples/task-api-postgres/README.md) adds Flyway migrations, private accounts, and a Docker Compose setup. The lesson at `/lessons/postgres-and-production` includes downloads and walks through JDBC, JPA, and debugging requests. The backend README covers a separate hosted tracker and API.
+
 ## Deploy to Vercel
 
 1. Commit and push the project to the remote repository.

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createHttpClient } from './http-client';
+import { createHttpClient, signIn } from './http-client';
+import type { AccountSession } from './http-client';
 import { createMockClient, mockScenarios } from './mock-client';
 import type { MockScenario } from './mock-client';
 import { normalizeTitle, requiredTitle } from './tasks';
@@ -197,15 +198,72 @@ function TaskBoard({ client }: { client: TaskClient }) {
   );
 }
 
-const mockMode = import.meta.env.VITE_TASK_DATA_SOURCE !== 'api';
+const dataSource = import.meta.env.VITE_TASK_DATA_SOURCE;
+const accountMode = dataSource === 'account-api';
+const mockMode = dataSource !== 'api' && !accountMode;
 const apiBaseUrl = import.meta.env.VITE_TASK_API_BASE_URL?.trim() || 'http://localhost:8080';
+
+function SignIn({ onSignIn, notice }: { onSignIn: (session: AccountSession) => void; notice: string }) {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    setPending(true);
+    setError('');
+
+    try {
+      onSignIn(await signIn(apiBaseUrl, String(values.get('username')).trim(), String(values.get('password'))));
+    } catch (failure) {
+      setError(messageFrom(failure));
+    } finally {
+      form.reset();
+      setPending(false);
+    }
+  }
+
+  return (
+    <section className="panel sign-in-panel" aria-labelledby="sign-in-heading">
+      <h1 id="sign-in-heading">Sign in</h1>
+      <p>Use the account configured on your task server.</p>
+      {notice && <p role="status">{notice}</p>}
+      <form onSubmit={submit}>
+        <label htmlFor="username">Username</label>
+        <input id="username" name="username" autoComplete="username" required />
+        <label htmlFor="password">Password</label>
+        <input id="password" name="password" type="password" autoComplete="current-password" required />
+        {error && <p className="action-error" role="alert">{error}</p>}
+        <button className="primary" type="submit" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button>
+      </form>
+    </section>
+  );
+}
 
 function App() {
   const [scenario, setScenario] = useState<MockScenario>('sample');
-  const client = useMemo(
-    () => mockMode ? createMockClient(scenario) : createHttpClient(apiBaseUrl),
-    [scenario],
-  );
+  const [{ session, notice }, setAccount] = useState<{ session: AccountSession | null; notice: string }>({
+    session: null,
+    notice: '',
+  });
+  const client = useMemo(() => {
+    if (mockMode) return createMockClient(scenario);
+    return createHttpClient(apiBaseUrl, session ? {
+      accessToken: session.accessToken,
+      onUnauthorized: () => {
+        setAccount((current) => current.session === session
+          ? { session: null, notice: 'Your session ended. Sign in again to continue.' }
+          : current);
+      },
+    } : undefined);
+  }, [scenario, session]);
+
+  function updateSession(account: AccountSession | null) {
+    setAccount({ session: account, notice: '' });
+  }
 
   return (
     <>
@@ -213,36 +271,47 @@ function App() {
       <header className="site-header">
         <div className="header-content">
           <div className="brand"><span className="brand-mark" aria-hidden="true"><span className="check" /></span>Task tracker</div>
-          <span className="mode"><span className="mode-dot" aria-hidden="true" />{mockMode ? 'Mock mode' : 'Java API'}</span>
+          {session ? (
+            <div className="account-menu">
+              <span>{session.username}</span>
+              <button className="sign-out" type="button" onClick={() => updateSession(null)}>Sign out</button>
+            </div>
+          ) : <span className="mode"><span className="mode-dot" aria-hidden="true" />{mockMode ? 'Mock mode' : 'Java API'}</span>}
         </div>
       </header>
       <main id="main-content" className="dashboard">
-        <h1>My tasks</h1>
-        <div className="board-layout">
-          <TaskBoard key={scenario} client={client} />
-          {mockMode && (
-            <aside className="panel mock-panel" aria-labelledby="mock-heading">
-              <h2 id="mock-heading">Mock responses</h2>
-              <p>Switching scenarios resets the demo tasks.</p>
-              <div className="scenarios">
-                {mockScenarios.map(({ id, label, detail }) => (
-                  <button
-                    className="scenario"
-                    key={id}
-                    type="button"
-                    aria-pressed={scenario === id}
-                    aria-label={label}
-                    aria-describedby={`scenario-${id}`}
-                    onClick={() => setScenario(id)}
-                  >
-                    <span className="scenario-dot" aria-hidden="true" />
-                    <span><strong>{label}</strong><small id={`scenario-${id}`}>{detail}</small></span>
-                  </button>
-                ))}
-              </div>
-            </aside>
-          )}
-        </div>
+        {accountMode && !session ? (
+          <SignIn onSignIn={updateSession} notice={notice} />
+        ) : (
+          <>
+            <h1>My tasks</h1>
+            <div className="board-layout">
+              <TaskBoard key={scenario} client={client} />
+              {mockMode && (
+                <aside className="panel mock-panel" aria-labelledby="mock-heading">
+                  <h2 id="mock-heading">Mock responses</h2>
+                  <p>Switching scenarios resets the demo tasks.</p>
+                  <div className="scenarios">
+                    {mockScenarios.map(({ id, label, detail }) => (
+                      <button
+                        className="scenario"
+                        key={id}
+                        type="button"
+                        aria-pressed={scenario === id}
+                        aria-label={label}
+                        aria-describedby={`scenario-${id}`}
+                        onClick={() => setScenario(id)}
+                      >
+                        <span className="scenario-dot" aria-hidden="true" />
+                        <span><strong>{label}</strong><small id={`scenario-${id}`}>{detail}</small></span>
+                      </button>
+                    ))}
+                  </div>
+                </aside>
+              )}
+            </div>
+          </>
+        )}
       </main>
     </>
   );

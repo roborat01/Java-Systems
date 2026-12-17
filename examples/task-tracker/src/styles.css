@@ -181,6 +181,17 @@ form .action-error { margin: 8px 0 0; }
 .action-feedback.success { color: #295d46; border-color: #d4e7db; background: #ecf5ef; }
 
 .mock-panel p { margin: 7px 0 14px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.account-menu { display: flex; gap: 10px; align-items: center; color: #eee8ff; font-size: .85rem; overflow-wrap: anywhere; }
+.sign-out { border: 1px solid #726888; border-radius: 7px; background: transparent; color: inherit; padding: 5px 9px; white-space: nowrap; }
+.sign-out:hover { background: #3e3754; }
+.sign-in-panel { max-width: 460px; margin: 16px auto; padding: clamp(20px, 4vw, 34px); }
+.sign-in-panel h1 { font-size: 2.5rem; margin-bottom: 10px; }
+.sign-in-panel p { color: var(--muted); margin: 0 0 17px; }
+.sign-in-panel form { display: grid; gap: 8px; }
+.sign-in-panel label { font-size: .85rem; font-weight: 650; }
+.sign-in-panel input { min-width: 0; border: 1px solid #cfc9df; border-radius: 8px; padding: 10px 12px; margin-bottom: 7px; }
+.sign-in-panel .primary { justify-self: start; min-height: 40px; }
+.sign-in-panel .action-error { color: #872936; margin: 0 0 4px; }
 .scenarios { display: grid; gap: 6px; }
 .scenario {
   display: grid;

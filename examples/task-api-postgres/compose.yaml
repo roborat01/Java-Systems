@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: tasks
+      POSTGRES_USER: tasks
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - task_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tasks", "-d", "tasks"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  api:
+    image: ${TASK_API_IMAGE:-java-systems-task-api:local}
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TASK_DATABASE_URL: jdbc:postgresql://db:5432/tasks
+      TASK_DATABASE_USER: tasks
+      TASK_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      TASK_JWT_SECRET: ${TASK_JWT_SECRET:?Set TASK_JWT_SECRET in .env}
+      TASK_BOOTSTRAP_USERNAME: ${TASK_BOOTSTRAP_USERNAME:-}
+      TASK_BOOTSTRAP_PASSWORD: ${TASK_BOOTSTRAP_PASSWORD:-}
+      TASK_ALLOWED_ORIGINS: ${TASK_ALLOWED_ORIGINS:-http://localhost:5174,http://127.0.0.1:5174,http://localhost:4174,http://127.0.0.1:4174}
+      TASK_SQL_LOG_LEVEL: ${TASK_SQL_LOG_LEVEL:-WARN}
+    ports:
+      - "127.0.0.1:${TASK_HTTP_PORT:-8080}:8080"
+
+volumes:
+  task_data:

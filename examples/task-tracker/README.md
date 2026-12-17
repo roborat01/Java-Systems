@@ -35,3 +35,7 @@ VITE_TASK_API_BASE_URL=http://localhost:8080
 Restart the dev server or rebuild the app so it picks up the settings. The header should say **Java API**. Add and complete a task, then refresh to confirm the running backend still has it. The URL is public frontend configuration. [Vite environment and mode guide](https://vite.dev/guide/env-and-mode)
 
 Both Java implementations use the same [API contract](API.md).
+
+## Sign in to the PostgreSQL backend
+
+For the Phase 6 backend, set `VITE_TASK_DATA_SOURCE=account-api` and point `VITE_TASK_API_BASE_URL` to that backend. Restart or rebuild the tracker, then sign in with the account provisioned on the server. The access token is kept in memory, so reloading the page requires a fresh sign-in. Tasks belong to your account and stay in PostgreSQL across backend restarts.

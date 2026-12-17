@@ -25,6 +25,10 @@ const projects = [
     files: ['.gitignore', 'README.md', 'pom.xml'],
     extra: taskApiFiles,
   },
+  {
+    name: 'task-api-postgres',
+    files: ['.dockerignore', '.env.example', '.gitignore', 'Dockerfile', 'README.md', 'compose.yaml', 'pom.xml'],
+  },
 ];
 
 async function readSources(directory) {

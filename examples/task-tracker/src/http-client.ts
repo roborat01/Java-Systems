@@ -18,14 +18,47 @@ function errorMessage(body: unknown) {
   }
 }
 
-export function createHttpClient(baseUrl: string): TaskClient {
-  const origin = baseUrl.replace(/\/+$/, '');
+function apiOrigin(baseUrl: string) {
+  return baseUrl.replace(/\/+$/, '');
+}
+
+export type AccountSession = {
+  username: string;
+  accessToken: string;
+};
+
+export async function signIn(baseUrl: string, username: string, password: string): Promise<AccountSession> {
+  const response = await fetch(apiOrigin(baseUrl) + '/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  });
+  const body: unknown = await response.json().catch(() => undefined);
+  if (!response.ok) {
+    throw new Error(errorMessage(body) ?? 'Sign-in failed. Try again.');
+  }
+  if (!body || typeof body !== 'object'
+    || !('username' in body) || typeof body.username !== 'string'
+    || !('accessToken' in body) || typeof body.accessToken !== 'string' || !body.accessToken) {
+    throw new Error('The task service returned an invalid session.');
+  }
+  return { username: body.username, accessToken: body.accessToken };
+}
+
+export function createHttpClient(
+  baseUrl: string,
+  account?: { accessToken: string; onUnauthorized: () => void },
+): TaskClient {
+  const origin = apiOrigin(baseUrl);
 
   async function request(path: string, options?: RequestInit): Promise<unknown> {
-    const response = await fetch(origin + path, options);
+    const headers = new Headers(options?.headers);
+    if (account) headers.set('Authorization', `Bearer ${account.accessToken}`);
+    const response = await fetch(origin + path, { ...options, headers });
     const body: unknown = await response.json().catch(() => undefined);
 
     if (!response.ok) {
+      if (response.status === 401) account?.onUnauthorized();
       throw new Error(errorMessage(body) ?? `The task service returned HTTP ${response.status}.`);
     }
     return body;
