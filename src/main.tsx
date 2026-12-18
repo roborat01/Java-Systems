@@ -150,6 +150,9 @@ function JdkSetup() {
         <p>If a command is missing, check that your JDK’s <code>bin</code> directory is on your <code>PATH</code>, then reopen the terminal.</p>
         <a href="https://dev.java/learn/getting-started/">Read the Java setup guide <span aria-hidden="true">↗</span></a>
       </div>
+      <h3 id="recommended-editor">Recommended editor</h3>
+      <p>Start with <a href="https://code.visualstudio.com/download">Visual Studio Code</a>. Open its <strong>Extensions</strong> view and install Microsoft’s <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack">Extension Pack for Java</a>. It adds Java completion, debugging, JUnit support, and Maven tools.</p>
+      <p>Open the folder where you save the examples and run the commands in VS Code’s terminal. When you reach a framework or database lesson, see the <a href={lessonPath('local-development', 'editor-extensions')}>optional extensions for those projects</a>.</p>
       <p>For more Java tutorials, see the <a href="https://dev.java/learn/">official Java learning reference</a>.</p>
     </>
   );
@@ -247,9 +250,14 @@ function LocalDevelopmentSetup() {
         <li>Use the React tracker in <code>mock</code> mode to practice with Node.js alone. The <a href={lessonPath('react-and-plain-java', 'local-setup')}>plain Java</a>, <a href={lessonPath('react-and-spring-boot', 'spring-setup')}>in-memory Spring Boot</a>, and <a href={lessonPath('react-and-quarkus', 'react-quarkus-setup')}>Quarkus</a> backends run with JDK 21 and Maven and need no database.</li>
         <li>The <a href={lessonPath('postgres-and-production', 'postgres-setup')}>persistent tracker</a> and <a href={lessonPath('booking-and-concurrency', 'booking-setup')}>booking lab</a> need PostgreSQL. Use a local install, an existing PostgreSQL server, or the Docker Compose option in those lessons.</li>
       </ul>
-      <h3>Set up VS Code</h3>
-      <p>Install <a href={lessonPath('running-java', 'jdk-setup')}>JDK 21</a> and <a href="https://maven.apache.org/install.html">Apache Maven</a>. In VS Code, install the <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack">Extension Pack for Java</a>, open the extracted folder containing <code>pom.xml</code>, and run the lesson commands in the integrated terminal.</p>
-      <p>To browse tables and run SQL, install Microsoft’s <a href="https://marketplace.visualstudio.com/items?itemName=ms-ossdata.vscode-pgsql">PostgreSQL extension</a> or use <a href="https://www.pgadmin.org/download/">pgAdmin</a> or <code>psql</code>. These clients connect to a PostgreSQL server that you install or have access to. On Windows, use SQL Shell (psql) from the Start menu if <code>psql</code> is missing from your terminal.</p>
+      <h3 id="editor-extensions">Optional VS Code extensions for sample apps</h3>
+      <p>Start with the <a href={lessonPath('running-java', 'recommended-editor')}>recommended editor and Java pack</a>. Install <a href="https://maven.apache.org/install.html">Apache Maven</a> for the sample backends, then open the extracted folder containing <code>pom.xml</code> in VS Code.</p>
+      <ul className="lesson-steps">
+        <li><a href="https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack">Spring Boot Extension Pack</a> adds Spring configuration assistance and a dashboard for running and debugging Spring Boot apps.</li>
+        <li><a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-quarkus">Quarkus Tools by Red Hat</a> adds Quarkus configuration assistance and project commands.</li>
+        <li><a href="https://marketplace.visualstudio.com/items?itemName=ms-ossdata.vscode-pgsql">PostgreSQL for VS Code</a> connects to a running database so you can browse tables and run SQL. You can also use <a href="https://www.pgadmin.org/download/">pgAdmin</a> or <code>psql</code>.</li>
+      </ul>
+      <p>If <code>psql</code> is missing from your Windows terminal, open SQL Shell (psql) from the Start menu.</p>
       <h3 id="native-postgres">Create a database without Docker</h3>
       <p>Install and start <a href="https://www.postgresql.org/download/">PostgreSQL</a> for Windows, macOS, or Linux. Save the administrator credentials and port from setup. In your database client, connect as that administrator to the <code>postgres</code> database on <code>localhost:5432</code>, adjusting the port if needed.</p>
       <p>Run the two statements for the app you want to try, one statement at a time. Run <code>CREATE DATABASE</code> outside any open transaction. Replace the quoted placeholder with a password you choose for that app’s database account.</p>
