@@ -14,27 +14,8 @@ import TaskNotifiers from './examples/TaskNotifiers.java?raw';
 import TaskReminders from './examples/TaskReminders.java?raw';
 import TaskViews from './examples/TaskViews.java?raw';
 import TaskTags from './examples/TaskTags.java?raw';
-import type { Example, Lesson } from './types';
-
-function javaExample(
-  id: string,
-  title: string,
-  description: string,
-  file: Example['files'][number],
-  output: string,
-  note: string,
-): Example {
-  const className = file.filename.replace(/\.java$/, '');
-  return {
-    id,
-    title,
-    description,
-    files: [file],
-    commands: `javac ${file.filename}\njava ${className}`,
-    output,
-    note,
-  };
-}
+import { javaExample } from './java-example';
+import type { Lesson } from './types';
 
 export const coreJavaLessons: Lesson[] = [
   {
@@ -157,6 +138,9 @@ export const coreJavaLessons: Lesson[] = [
       ),
     ],
   },
+];
+
+export const objectOrientedLessons: Lesson[] = [
   {
     slug: "classes-and-objects",
     title: "Classes and objects",

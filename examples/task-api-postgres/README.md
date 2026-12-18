@@ -2,6 +2,58 @@
 
 This Spring Boot version adds persistent, private tasks to the course project. Use the in-memory backend from Phase 5 when comparing it with plain Java.
 
+## Run locally without Docker
+
+Install JDK 21, [Maven](https://maven.apache.org/install.html), and [PostgreSQL](https://www.postgresql.org/download/), or use a PostgreSQL server you can already access. In VS Code, the [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack) supports the Maven project. To run SQL, use the [PostgreSQL extension](https://marketplace.visualstudio.com/items?itemName=ms-ossdata.vscode-pgsql), pgAdmin, or `psql` as a client for your server.
+
+Start PostgreSQL. Connect to the `postgres` database as the administrator on `localhost:5432`. Replace the password below and run the statements individually, with `CREATE DATABASE` outside a transaction.
+
+```sql
+CREATE ROLE tasks LOGIN PASSWORD 'replace-with-a-password';
+CREATE DATABASE tasks OWNER tasks;
+```
+
+Reconnect to the `tasks` database as `tasks` to check the new credentials. Flyway creates the tables on first start. If you already have a database, use its JDBC URL and a role that can create tables in the app’s schema. For a hosted instance, follow the provider’s TLS instructions.
+
+Stop any older backend using port 8080. Open this project’s directory in a terminal. Enter the `tasks` role password and a separate sign-in password for `learner` (12–72 ASCII characters).
+
+**PowerShell 7**
+
+```powershell
+$env:TASK_DATABASE_URL = 'jdbc:postgresql://localhost:5432/tasks'
+$env:TASK_DATABASE_USER = 'tasks'
+$env:TASK_DATABASE_PASSWORD = Read-Host 'Database password' -MaskInput
+$env:TASK_JWT_SECRET = [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+$env:TASK_BOOTSTRAP_USERNAME = 'learner'
+$env:TASK_BOOTSTRAP_PASSWORD = Read-Host 'Learner sign-in password' -MaskInput
+mvn package
+java -jar target/task-api-postgres.jar
+```
+
+**Bash (macOS/Linux, with OpenSSL)**
+
+```bash
+export TASK_DATABASE_URL=jdbc:postgresql://localhost:5432/tasks
+export TASK_DATABASE_USER=tasks
+read -rsp 'Database password: ' TASK_DATABASE_PASSWORD; printf '\n'
+export TASK_DATABASE_PASSWORD
+export TASK_JWT_SECRET="$(openssl rand -base64 32)"
+export TASK_BOOTSTRAP_USERNAME=learner
+read -rsp 'Learner sign-in password: ' TASK_BOOTSTRAP_PASSWORD; printf '\n'
+export TASK_BOOTSTRAP_PASSWORD
+mvn package
+java -jar target/task-api-postgres.jar
+```
+
+Check [the API health endpoint](http://localhost:8080/actuator/health) for `{"status":"UP"}`. With Node.js 22.12+ in the 22 release line or Node.js 24+, open the extracted React tracker in a second terminal. Save these settings as `.env.local` there, then run `npm ci` and `npm run dev`.
+
+```dotenv
+VITE_TASK_DATA_SOURCE=account-api
+VITE_TASK_API_BASE_URL=http://localhost:8080
+```
+
+Sign in at [localhost:5174](http://localhost:5174) as `learner`. Add and complete a task. Stop the API with Ctrl+C and start the JAR again in the same terminal so it inherits the database and signing settings. Refresh and sign in again to verify that the task remains. The startup account is only created once. You can clear the two bootstrap environment variables after it exists.
+
 ## Run locally with Docker Compose
 
 1. Copy `.env.example` to `.env`. Set a database password and a bootstrap account password. The account name uses 3–32 lowercase letters, digits, underscores, or hyphens. Its password must be at least 12 characters and at most 72 UTF-8 bytes.
@@ -20,11 +72,19 @@ If a network proxy requires a trusted custom CA for Maven, build with `docker bu
 
 The JDBC example uses a prepared statement to list one account’s tasks. Replace `learner` with the username you configured.
 
+With a local JAR, stop the API and run the demo in the same terminal to reuse its database settings.
+
+```sh
+java -jar target/task-api-postgres.jar --spring.main.web-application-type=none --spring.profiles.active=jdbc-demo --task.jdbc-demo.username=learner
+```
+
+With Docker Compose, run the demo inside the API container.
+
 ```sh
 docker compose exec api java -jar /app/app.jar --spring.main.web-application-type=none --spring.profiles.active=jdbc-demo --task.jdbc-demo.username=learner
 ```
 
-`TaskRepository.findByOwnerOrderByIdDesc` expresses the same query through Spring Data JPA. Set `TASK_SQL_LOG_LEVEL=DEBUG` in `.env`, run `docker compose up -d api`, and refresh the task list after sign-in. Inspect `docker compose logs --tail=80 api` for the SELECT and its `owner_username` filter. Restore `TASK_SQL_LOG_LEVEL=WARN` afterward.
+`TaskRepository.findByOwnerOrderByIdDesc` expresses the same query through Spring Data JPA. Start the local JAR with `java -jar target/task-api-postgres.jar "--logging.level.org.hibernate.SQL=DEBUG"` and read its terminal output. With Compose, set `TASK_SQL_LOG_LEVEL=DEBUG` in `.env`, run `docker compose up -d api`, and read `docker compose logs --tail=80 api`. In either setup, sign in and refresh the task list to see the SELECT and its `owner_username` filter. Restart the app with the usual logging settings afterward.
 
 Flyway controls the schema. Hibernate validates it at startup. `TaskService` runs reads in read-only transactions and task changes in write transactions. Completion scopes its lookup to the token’s subject and returns 404 for a task outside that account.
 

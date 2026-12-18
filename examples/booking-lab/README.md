@@ -1,18 +1,57 @@
 # Studio booking lab
 
-Reserve a fixed studio time slot in a Spring Boot modular monolith. The UI, HTTP endpoints, and background worker run in one JVM and use one PostgreSQL database. The sample seeds 12 fixed slots for two rooms on June 10, 2030. Use JDK 21, Maven, Node.js 22.12 or newer in its Node 22 release line or Node 24+, and Docker Compose.
+Reserve a fixed studio time slot in a Spring Boot modular monolith. The UI, HTTP endpoints, and background worker run in one JVM and use one PostgreSQL database. The sample seeds 12 fixed slots for two rooms on June 10, 2030. To run the app, use JDK 21 and Maven. For the optional race checker, use Node.js 22.12+ in the 22 release line or Node.js 24+.
 
 ## Run the lab
 
-From this directory, start the database and then the app.
+### Local PostgreSQL without Docker
+
+Start a local [PostgreSQL](https://www.postgresql.org/download/) server. Connect to the `postgres` database on `localhost:5432` as the administrator using the [VS Code PostgreSQL extension](https://marketplace.visualstudio.com/items?itemName=ms-ossdata.vscode-pgsql), pgAdmin, or `psql`. Replace the password below and run the statements individually, with `CREATE DATABASE` outside a transaction.
+
+```sql
+CREATE ROLE booking LOGIN PASSWORD 'replace-with-a-password';
+CREATE DATABASE booking OWNER booking;
+```
+
+Reconnect to the `booking` database as `booking` to check the credentials. If you already have a PostgreSQL database, use its JDBC URL and a role with permission to create tables in the app’s schema. For a hosted instance, follow the provider’s TLS instructions.
+
+In the terminal where you’ll run the app, set the database connection. The local PostgreSQL URL uses port 5432. Change it if your server uses a different port.
+
+**PowerShell 7**
+
+```powershell
+$env:BOOKING_DATABASE_URL = 'jdbc:postgresql://localhost:5432/booking'
+$env:BOOKING_DATABASE_USER = 'booking'
+$env:BOOKING_DATABASE_PASSWORD = Read-Host 'Database password' -MaskInput
+```
+
+**Bash (macOS/Linux)**
+
+```bash
+export BOOKING_DATABASE_URL=jdbc:postgresql://localhost:5432/booking
+export BOOKING_DATABASE_USER=booking
+read -rsp 'Database password: ' BOOKING_DATABASE_PASSWORD; printf '\n'
+export BOOKING_DATABASE_PASSWORD
+```
+
+### Docker Compose
+
+In a fresh terminal, start the included PostgreSQL service from this directory. The app defaults match the Compose database on port 5547. `docker compose down` stops the database and retains its rows in the named volume.
 
 ```sh
 docker compose up -d --wait
+```
+
+### Start the app
+
+With the database running, build and start the JAR in the same terminal. Flyway creates and seeds the tables automatically.
+
+```sh
 mvn package
 java -jar target/booking-lab.jar
 ```
 
-Open [localhost:8087](http://localhost:8087) and reserve a slot. The confirmation status changes when the background worker processes the row. The credentials in Compose are for the loopback-only lab database. You can override the datasource using `BOOKING_DATABASE_URL`, `BOOKING_DATABASE_USER`, and `BOOKING_DATABASE_PASSWORD`. `docker compose down` stops the database and retains its rows in the named volume.
+Open [localhost:8087](http://localhost:8087) and reserve a slot. The confirmation status changes when the background worker processes the row. In VS Code, the [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack) can import and navigate the Maven project.
 
 ## Follow the request
 

@@ -36,6 +36,10 @@ Restart the dev server or rebuild the app so it picks up the settings. The heade
 
 Both Java implementations use the same [API contract](API.md).
 
+## Read tasks from Quarkus
+
+Start the [Quarkus task reader](../task-read-quarkus/README.md) and configure this tracker with `VITE_TASK_DATA_SOURCE=read-only-api` and `VITE_TASK_API_BASE_URL=http://localhost:8089`. Restart the dev server and open the tracker. This mode displays the task list and status from the shared GET endpoint. The Quarkus download includes the command to provide a sample title.
+
 ## Sign in to the PostgreSQL backend
 
 For the Phase 6 backend, set `VITE_TASK_DATA_SOURCE=account-api` and point `VITE_TASK_API_BASE_URL` to that backend. Restart or rebuild the tracker, then sign in with the account provisioned on the server. The access token is kept in memory, so reloading the page requires a fresh sign-in. Tasks belong to your account and stay in PostgreSQL across backend restarts.

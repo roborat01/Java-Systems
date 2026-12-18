@@ -41,13 +41,15 @@ The four tests check task completion, title normalization, and rejection of blan
 
 ## Run the React task tracker
 
+Docker is optional for the local samples. The React mock, plain Java, in-memory Spring Boot, and Quarkus examples run without a database. The persistent tracker and booking lab can use either a local PostgreSQL installation, an existing PostgreSQL database, or Docker Compose. See `/lessons/local-development` for database setup and VS Code extensions.
+
 The [standalone task tracker](examples/task-tracker/README.md) runs locally with mock data. Its [HTTP contract](examples/task-tracker/API.md) defines the requests and responses the plain Java and Spring Boot backends will share.
 
 To use the tracker with the [plain Java API](examples/task-api/README.md), run the backend and switch the frontend to API mode. The lesson at `/lessons/react-and-plain-java` includes separate downloads, quick start instructions, and terminal examples. The lesson site builds the ZIPs from the current source when you run `npm run dev` or `npm run build`.
 
 The [Spring Boot API](examples/task-api-spring/README.md) uses the same frontend configuration. Start either backend on port 8080 and run `node scripts/check-task-api.mjs` against a fresh instance to check the shared contract. The lesson at `/lessons/react-and-spring-boot` includes the Spring Boot download and walks through switching servers.
 
-The [PostgreSQL API](examples/task-api-postgres/README.md) adds Flyway migrations, private accounts, and a Docker Compose setup. The lesson at `/lessons/postgres-and-production` includes downloads and walks through JDBC, JPA, and debugging requests. The backend README covers a separate hosted tracker and API.
+The [PostgreSQL API](examples/task-api-postgres/README.md) adds Flyway migrations and private accounts. The lesson at `/lessons/postgres-and-production` includes downloads and walks through JDBC, JPA, and debugging requests. The backend README covers a separate hosted tracker and API.
 
 ## Run the system design labs
 

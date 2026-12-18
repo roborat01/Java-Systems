@@ -127,6 +127,33 @@ button { font: inherit; }
 
 .curriculum { position: sticky; top: 32px; padding-top: 8px; max-height: calc(100vh - 64px); overflow-y: auto; }
 .curriculum h2 { font-size: .92rem; margin: 0 0 14px 12px; }
+.topic-group { margin: 0 4px 6px; }
+.topic-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 8px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.topic-group > summary::-webkit-details-marker { display: none; }
+.topic-group > summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border: solid var(--muted);
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+}
+.topic-group[open] > summary::after { transform: translateY(-2px) rotate(45deg); }
+.topic-group > summary:hover { background: var(--hover); }
+.topic-group:has(a[aria-current="page"]) > summary { color: var(--accent); }
 .lesson-links { list-style: none; margin: 0; padding: 0 4px 4px; display: grid; gap: 3px; }
 .lesson-links a {
   min-height: 38px;
@@ -200,6 +227,18 @@ h1 { margin: 0; font-size: clamp(2.75rem, 5.45vw, 5rem); line-height: 1.02; }
 .lesson-section h3 { font-size: .95rem; margin: 22px 0 10px; }
 .lesson-section p:not(.eyebrow) { color: var(--body); line-height: 1.65; margin: 0 0 12px; }
 .lesson-section p code { font: .9em var(--mono); padding: .12em .3em; background: var(--inline-code); border-radius: 4px; color: var(--inline-ink); }
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px;
+  border-left: 3px solid var(--note-edge);
+  border-radius: 6px;
+  background: var(--note);
+}
+.review-list li { padding: 10px 0; }
+.review-list li + li { border-top: 1px solid var(--line); }
+.review-list a { font-size: .92rem; font-weight: 650; }
+.lesson-section .review-list p { margin: 4px 0 0; font-size: .88rem; }
 
 .code-panel { margin-block: 15px; }
 .code-bar {
@@ -247,6 +286,8 @@ pre code { font: inherit; }
 
 .setup-note p:not(.eyebrow) { margin: 0 0 5px; }
 .setup-note a { font-size: .87rem; }
+.setup-option { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; padding: 12px 14px; }
+.setup-option > summary { cursor: pointer; font-weight: 650; }
 .project-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
 .project-downloads a {
   flex: 1 1 205px;

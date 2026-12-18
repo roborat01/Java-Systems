@@ -42,7 +42,7 @@ function TaskList({
   list: ListState;
   pending: Change | null;
   onReload: () => void;
-  onComplete: (task: Task) => void;
+  onComplete?: (task: Task) => void;
 }) {
   return (
     <section className="panel tasks-panel" aria-labelledby="tasks-heading">
@@ -59,7 +59,7 @@ function TaskList({
       {list.status === 'ready' && (list.tasks.length === 0 ? (
         <div className="list-message" role="status">
           <strong>No tasks yet</strong>
-          <span>Add a task to get started.</span>
+          {onComplete && <span>Add a task to get started.</span>}
         </div>
       ) : (
         <ul className="tasks">
@@ -69,7 +69,7 @@ function TaskList({
               <li className={task.complete ? 'task completed' : 'task'} key={task.id}>
                 <span className="task-mark" aria-hidden="true">{task.complete && <span className="check" />}</span>
                 <span className="task-title">{task.title}</span>
-                {task.complete ? <span className="done-label">Done</span> : (
+                {task.complete ? <span className="done-label">Done</span> : onComplete ? (
                   <button
                     className="secondary"
                     type="button"
@@ -79,7 +79,7 @@ function TaskList({
                   >
                     {isSaving ? 'Saving…' : 'Mark done'}
                   </button>
-                )}
+                ) : <span className="open-label">Open</span>}
               </li>
             );
           })}
@@ -89,7 +89,7 @@ function TaskList({
   );
 }
 
-function TaskBoard({ client }: { client: TaskClient }) {
+function TaskBoard({ client, readOnly }: { client: TaskClient; readOnly: boolean }) {
   const [list, setList] = useState<ListState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [title, setTitle] = useState('');
@@ -163,7 +163,7 @@ function TaskBoard({ client }: { client: TaskClient }) {
     <>
       <Summary tasks={list.status === 'ready' ? list.tasks : undefined} />
       <div className="board-content">
-        <section className="panel add-panel" aria-labelledby="add-heading">
+        {!readOnly && <section className="panel add-panel" aria-labelledby="add-heading">
           <h2 id="add-heading">Add a task</h2>
           <form onSubmit={add}>
             <label htmlFor="task-title">Task title</label>
@@ -189,10 +189,15 @@ function TaskBoard({ client }: { client: TaskClient }) {
             </div>
             {titleError && <p className="action-error" id="task-title-error" role="alert">{titleError}</p>}
           </form>
-        </section>
+        </section>}
         {actionError && <p className="action-error action-feedback" role="alert">{actionError}</p>}
         <div className={feedback ? 'action-feedback success' : 'sr-only'} role="status">{feedback}</div>
-        <TaskList list={list} pending={pending} onReload={reload} onComplete={(task) => void save({ type: 'complete', task })} />
+        <TaskList
+          list={list}
+          pending={pending}
+          onReload={reload}
+          onComplete={readOnly ? undefined : (task) => void save({ type: 'complete', task })}
+        />
       </div>
     </>
   );
@@ -200,8 +205,11 @@ function TaskBoard({ client }: { client: TaskClient }) {
 
 const dataSource = import.meta.env.VITE_TASK_DATA_SOURCE;
 const accountMode = dataSource === 'account-api';
-const mockMode = dataSource !== 'api' && !accountMode;
-const apiBaseUrl = import.meta.env.VITE_TASK_API_BASE_URL?.trim() || 'http://localhost:8080';
+const readOnlyMode = dataSource === 'read-only-api';
+const mockMode = dataSource !== 'api' && !accountMode && !readOnlyMode;
+const apiBaseUrl = import.meta.env.VITE_TASK_API_BASE_URL?.trim()
+  || (readOnlyMode ? 'http://localhost:8089' : 'http://localhost:8080');
+const modeLabel = mockMode ? 'Mock mode' : readOnlyMode ? 'Read-only API' : 'Java API';
 
 function SignIn({ onSignIn, notice }: { onSignIn: (session: AccountSession) => void; notice: string }) {
   const [pending, setPending] = useState(false);
@@ -276,7 +284,7 @@ function App() {
               <span>{session.username}</span>
               <button className="sign-out" type="button" onClick={() => updateSession(null)}>Sign out</button>
             </div>
-          ) : <span className="mode"><span className="mode-dot" aria-hidden="true" />{mockMode ? 'Mock mode' : 'Java API'}</span>}
+          ) : <span className="mode"><span className="mode-dot" aria-hidden="true" />{modeLabel}</span>}
         </div>
       </header>
       <main id="main-content" className="dashboard">
@@ -286,7 +294,7 @@ function App() {
           <>
             <h1>My tasks</h1>
             <div className="board-layout">
-              <TaskBoard key={scenario} client={client} />
+              <TaskBoard key={scenario} client={client} readOnly={readOnlyMode} />
               {mockMode && (
                 <aside className="panel mock-panel" aria-labelledby="mock-heading">
                   <h2 id="mock-heading">Mock responses</h2>

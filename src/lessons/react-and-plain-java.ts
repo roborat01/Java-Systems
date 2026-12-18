@@ -6,6 +6,12 @@ export const reactAndPlainJava: Lesson = {
   title: 'React and plain Java',
   category: 'Backend development',
   description: 'Run a React tracker and a Java API locally, then follow a request from the browser into Java and back.',
+  review: [
+    { slug: 'http-and-api-contracts', concept: 'HTTP contracts', explanation: 'React sends GET, POST, and PATCH. The handler validates each request and writes JSON and an HTTP status.' },
+    { slug: 'classes-and-objects', section: 'task-lifecycle', concept: 'OOP and encapsulation', explanation: 'TaskStore keeps the task map private and exposes operations for listing, adding, and completing tasks.' },
+    { slug: 'dependency-injection-and-singleton', section: 'constructor-injection', concept: 'Constructor injection', explanation: 'TaskServer creates one store per server and passes it to TaskHandler as a constructor argument.' },
+    { slug: 'factory-pattern', section: 'simple-factory', concept: 'Simple factories', explanation: 'React uses createHttpClient to assemble the HTTP client. TaskServer.start creates and configures the Java server.' },
+  ],
   examples: [
     {
       id: 'list-tasks',

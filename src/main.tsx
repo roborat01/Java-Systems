@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Appearance } from './Appearance';
-import { lessonPath, lessons } from './lessons/catalog';
+import { lessonGroups, lessonPath, lessons } from './lessons/catalog';
 import type { Lesson as LessonContent } from './lessons/types';
 import './styles.css';
 
@@ -59,21 +59,53 @@ function CodePanel({ label, value, java = false }: { label: string; value: strin
   );
 }
 
+function groupIsOpen(id: string) {
+  try {
+    return localStorage.getItem(`java-systems-group-${id}`) === 'open';
+  } catch {
+    return false;
+  }
+}
+
 function TopicList({ currentSlug }: { currentSlug?: string }) {
   return (
     <aside className="curriculum" id="topics">
       <nav aria-labelledby="topics-heading">
         <h2 id="topics-heading">Topics</h2>
-        <ul className="lesson-links">
-          {lessons.map(({ slug, title }) => (
-            <li key={slug}>
-              <a href={lessonPath(slug)} aria-current={slug === currentSlug ? 'page' : undefined}>
-                <span className="topic-marker" aria-hidden="true" />
-                {title}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {lessonGroups.map((group) => {
+          const initialOpen = group.lessons.some(({ slug }) => slug === currentSlug) || groupIsOpen(group.id);
+          let lastOpen = initialOpen;
+
+          return (
+            <details
+              className="topic-group"
+              key={group.id}
+              open={initialOpen}
+              onToggle={(event) => {
+                const isOpen = event.currentTarget.open;
+                if (isOpen === lastOpen) return;
+                lastOpen = isOpen;
+                try {
+                  localStorage.setItem(`java-systems-group-${group.id}`, isOpen ? 'open' : 'closed');
+                } catch {
+                  // Topics can still be toggled when storage is unavailable.
+                }
+              }}
+            >
+              <summary>{group.title}</summary>
+              <ul className="lesson-links">
+                {group.lessons.map(({ slug, title }) => (
+                  <li key={slug}>
+                    <a href={lessonPath(slug)} aria-current={slug === currentSlug ? 'page' : undefined}>
+                      <span className="topic-marker" aria-hidden="true" />
+                      {title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
       </nav>
     </aside>
   );
@@ -178,6 +210,27 @@ function SpringBootSetup() {
   );
 }
 
+function LocalDevelopmentSetup() {
+  return (
+    <>
+      <h3>Choose a sample app</h3>
+      <ul className="lesson-steps">
+        <li>Use the React tracker in <code>mock</code> mode to practice with Node.js alone. The <a href={lessonPath('react-and-plain-java', 'local-setup')}>plain Java</a>, <a href={lessonPath('react-and-spring-boot', 'spring-setup')}>in-memory Spring Boot</a>, and <a href={lessonPath('react-and-quarkus', 'react-quarkus-setup')}>Quarkus</a> backends run with JDK 21 and Maven and need no database.</li>
+        <li>The <a href={lessonPath('postgres-and-production', 'postgres-setup')}>persistent tracker</a> and <a href={lessonPath('booking-and-concurrency', 'booking-setup')}>booking lab</a> need PostgreSQL. Use a local install, an existing PostgreSQL server, or the Docker Compose option in those lessons.</li>
+      </ul>
+      <h3>Set up VS Code</h3>
+      <p>Install <a href={lessonPath('running-java', 'jdk-setup')}>JDK 21</a> and <a href="https://maven.apache.org/install.html">Apache Maven</a>. In VS Code, install the <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack">Extension Pack for Java</a>, open the extracted folder containing <code>pom.xml</code>, and run the lesson commands in the integrated terminal.</p>
+      <p>To browse tables and run SQL, install Microsoft’s <a href="https://marketplace.visualstudio.com/items?itemName=ms-ossdata.vscode-pgsql">PostgreSQL extension</a> or use <a href="https://www.pgadmin.org/download/">pgAdmin</a> or <code>psql</code>. These clients connect to a PostgreSQL server that you install or have access to. On Windows, use SQL Shell (psql) from the Start menu if <code>psql</code> is missing from your terminal.</p>
+      <h3 id="native-postgres">Create a database without Docker</h3>
+      <p>Install and start <a href="https://www.postgresql.org/download/">PostgreSQL</a> for Windows, macOS, or Linux. Save the administrator credentials and port from setup. In your database client, connect as that administrator to the <code>postgres</code> database on <code>localhost:5432</code>, adjusting the port if needed.</p>
+      <p>Run the two statements for the app you want to try, one statement at a time. Run <code>CREATE DATABASE</code> outside any open transaction. Replace the quoted placeholder with a password you choose for that app’s database account.</p>
+      <CodePanel label="SQL for the persistent tracker" value={"CREATE ROLE tasks LOGIN PASSWORD 'replace-with-a-password';\nCREATE DATABASE tasks OWNER tasks;"} />
+      <CodePanel label="SQL for the booking lab" value={"CREATE ROLE booking LOGIN PASSWORD 'replace-with-a-password';\nCREATE DATABASE booking OWNER booking;"} />
+      <p>Reconnect using the new database name, app role, and password. Flyway creates the app’s tables on its first start. If you already have a hosted PostgreSQL database, use a dedicated database and a role with permission to create tables in its schema. Use the provider’s JDBC host, port, and TLS settings in the app’s database URL.</p>
+    </>
+  );
+}
+
 function PostgresSetup() {
   return (
     <>
@@ -185,15 +238,48 @@ function PostgresSetup() {
         <ProjectDownload title="React frontend" filename="task-tracker.zip" />
         <ProjectDownload title="PostgreSQL backend" filename="task-api-postgres.zip" />
       </div>
-      <p>In the extracted backend folder, copy <code>.env.example</code> to <code>.env</code> and set the database password, signing key, and first account credentials. The README includes commands to generate the signing key.</p>
-      <p>Stop any earlier task backend on port 8080 and start Docker Compose. Flyway creates the tables and adds an index for each owner’s task list.</p>
-      <CodePanel label="Terminal" value="docker compose up --build -d" />
-      <p>Check <a href="http://localhost:8080/actuator/health">localhost:8080/actuator/health</a> for an <code>UP</code> status. In the React folder, use this configuration and run <code>npm ci</code> followed by <code>npm run dev</code>.</p>
+      <p>Stop any earlier task backend on port 8080 and open the extracted backend folder. Choose one database setup below.</p>
+      <details className="setup-option" open>
+        <summary>Local PostgreSQL without Docker</summary>
+        <p>Use JDK 21 and Maven. <a href={lessonPath('local-development', 'native-postgres')}>Create the tasks database and role</a>. Enter the role password and choose a separate sign-in password of 12–72 ASCII characters. The commands provision an app account named <code>learner</code>. Adjust the URL if using a different port or an existing server.</p>
+        <CodePanel label="PowerShell 7" value={[
+          "$env:TASK_DATABASE_URL = 'jdbc:postgresql://localhost:5432/tasks'",
+          "$env:TASK_DATABASE_USER = 'tasks'",
+          "$env:TASK_DATABASE_PASSWORD = Read-Host 'Database password' -MaskInput",
+          '$env:TASK_JWT_SECRET = [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))',
+          "$env:TASK_BOOTSTRAP_USERNAME = 'learner'",
+          "$env:TASK_BOOTSTRAP_PASSWORD = Read-Host 'Learner sign-in password' -MaskInput",
+          'mvn package',
+          'java -jar target/task-api-postgres.jar',
+        ].join('\n')} />
+        <details className="setup-option">
+          <summary>Bash commands (macOS/Linux)</summary>
+          <p>Use OpenSSL to generate the signing key.</p>
+          <CodePanel label="Bash" value={[
+            'export TASK_DATABASE_URL=jdbc:postgresql://localhost:5432/tasks',
+            'export TASK_DATABASE_USER=tasks',
+            "read -rsp 'Database password: ' TASK_DATABASE_PASSWORD; printf '\\n'",
+            'export TASK_DATABASE_PASSWORD',
+            'export TASK_JWT_SECRET="$(openssl rand -base64 32)"',
+            'export TASK_BOOTSTRAP_USERNAME=learner',
+            "read -rsp 'Learner sign-in password: ' TASK_BOOTSTRAP_PASSWORD; printf '\\n'",
+            'export TASK_BOOTSTRAP_PASSWORD',
+            'mvn package',
+            'java -jar target/task-api-postgres.jar',
+          ].join('\n')} />
+        </details>
+      </details>
+      <details className="setup-option">
+        <summary>Docker Compose</summary>
+        <p>Copy <code>.env.example</code> to <code>.env</code> and set the database password, signing key, and first account credentials. The backend README includes signing key commands.</p>
+        <CodePanel label="Terminal" value="docker compose up --build -d" />
+      </details>
+      <p>Flyway creates the tables in either setup. Check <a href="http://localhost:8080/actuator/health">localhost:8080/actuator/health</a> for an <code>UP</code> status. In the React folder, save the configuration below as <code>.env.local</code> and run <code>npm ci</code> followed by <code>npm run dev</code>.</p>
       <CodePanel label=".env.local" value={'VITE_TASK_DATA_SOURCE=account-api\nVITE_TASK_API_BASE_URL=http://localhost:8080'} />
       <h3>Verify persistence and diagnose a failed request</h3>
-      <p>Sign in at <a href="http://localhost:5174">localhost:5174</a>, add a task, and mark it complete. Run <code>docker compose restart api</code> and sign in after refreshing. The completed task remains in PostgreSQL.</p>
+      <p>Sign in at <a href="http://localhost:5174">localhost:5174</a>, add a task, and mark it complete. Stop the JAR with <kbd>Ctrl+C</kbd> and run it again in the same terminal, or run <code>docker compose restart api</code> for Compose. Refresh and sign in again. The completed task remains in PostgreSQL.</p>
       <p>Try an incorrect password. In the Network panel, find the 401 and copy the <code>X-Request-Id</code> response header. Match it with <code>requestId</code> in the API logs to see the route, status, and duration of that request.</p>
-      <CodePanel label="Terminal" value="docker compose logs --tail=80 api" />
+      <p>Read the logs in the terminal running the JAR, or use <code>docker compose logs --tail=80 api</code> for Compose.</p>
       <p>The backend README explains how to deploy the container with a managed PostgreSQL database and connect a separate hosted React project on Vercel.</p>
     </>
   );
@@ -205,8 +291,32 @@ function BookingSetup() {
       <div className="project-downloads">
         <ProjectDownload title="Studio booking lab" filename="booking-lab.zip" />
       </div>
-      <p>Extract the ZIP and open its folder in a terminal with JDK 21, Maven, Node.js, and Docker Compose.</p>
-      <CodePanel label="Terminal" value={'docker compose up -d --wait\nmvn package\njava -jar target/booking-lab.jar'} />
+      <p>Extract the ZIP and open its folder in a terminal with JDK 21 and Maven. Use Node.js 22.12+ in the 22 release line or Node.js 24+ for the optional race checker.</p>
+      <details className="setup-option" open>
+        <summary>Local PostgreSQL without Docker</summary>
+        <p><a href={lessonPath('local-development', 'native-postgres')}>Create the booking database and role</a>. Set these variables in the terminal you’ll use to start the app. Enter the role password when prompted and adjust the URL for a different port or an existing server.</p>
+        <CodePanel label="PowerShell 7" value={[
+          "$env:BOOKING_DATABASE_URL = 'jdbc:postgresql://localhost:5432/booking'",
+          "$env:BOOKING_DATABASE_USER = 'booking'",
+          "$env:BOOKING_DATABASE_PASSWORD = Read-Host 'Database password' -MaskInput",
+        ].join('\n')} />
+        <details className="setup-option">
+          <summary>Bash commands (macOS/Linux)</summary>
+          <CodePanel label="Bash" value={[
+            'export BOOKING_DATABASE_URL=jdbc:postgresql://localhost:5432/booking',
+            'export BOOKING_DATABASE_USER=booking',
+            "read -rsp 'Database password: ' BOOKING_DATABASE_PASSWORD; printf '\\n'",
+            'export BOOKING_DATABASE_PASSWORD',
+          ].join('\n')} />
+        </details>
+      </details>
+      <details className="setup-option">
+        <summary>Docker Compose</summary>
+        <p>In a fresh terminal, start the included database. The app defaults match the Compose database on port 5547.</p>
+        <CodePanel label="Terminal" value="docker compose up -d --wait" />
+      </details>
+      <p>With the database running, build and start the app in the same terminal. Flyway creates and seeds the tables on startup.</p>
+      <CodePanel label="Terminal" value={'mvn package\njava -jar target/booking-lab.jar'} />
       <p>Open <a href="http://localhost:8087">localhost:8087</a>, reserve a slot, and watch its confirmation. One Spring Boot app serves the browser UI and runs all three backend modules.</p>
       <h3>Trace the booking flow</h3>
       <ol className="lesson-steps">
@@ -216,6 +326,22 @@ function BookingSetup() {
       </ol>
       <p>A stale availability screen can show an already-booked slot. The reservation still goes through the database constraint. An uncertain response can be retried with the same key.</p>
       <p>Keep these modules together while one team can deploy them comfortably. An independently scaled confirmation worker may help if queue delays mount or an external provider fails often. Splitting delivery adds retries, monitoring, and a delay between the booking and its confirmation.</p>
+    </>
+  );
+}
+
+function ReactQuarkusSetup() {
+  return (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="React frontend" filename="task-tracker.zip" />
+        <ProjectDownload title="Quarkus task reader" filename="task-read-quarkus.zip" />
+      </div>
+      <p>Extract both ZIPs. In the Quarkus project, use JDK 21 and Maven to build and start the API with one sample task.</p>
+      <CodePanel label="Terminal" value={'mvn package\njava "-Dcomparison.task-title=Review Java" -jar target/quarkus-app/quarkus-run.jar'} />
+      <p>In the React folder, create or edit <code>.env.local</code> and set the following values. Run <code>npm ci</code> and <code>npm run dev</code>.</p>
+      <CodePanel label=".env.local" value={'VITE_TASK_DATA_SOURCE=read-only-api\nVITE_TASK_API_BASE_URL=http://localhost:8089'} />
+      <p>Open <a href="http://localhost:5174">localhost:5174</a> and check for <strong>Read-only API</strong> and the sample task. For startup and packaging measurements, see <a href={lessonPath('spring-boot-and-quarkus')}>Spring Boot and Quarkus</a>.</p>
     </>
   );
 }
@@ -238,8 +364,13 @@ function QuarkusSetup() {
 const lessonSetups = new Map([
   ['running-java', { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }],
   ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
+  ['local-development', { id: 'local-setup', title: 'Choose a local setup', content: <LocalDevelopmentSetup /> }],
+  ['http-and-api-contracts', { id: 'http-setup', title: 'Start a task API', content: (
+    <p>Follow the <a href={lessonPath('react-and-plain-java', 'local-setup')}>plain Java setup</a> to start the task API on port 8080. On Windows, use <code>curl.exe</code> if PowerShell treats <code>curl</code> as an alias.</p>
+  ) }],
   ['react-and-plain-java', { id: 'local-setup', title: 'Download and run the apps', content: <PlainJavaSetup /> }],
   ['react-and-spring-boot', { id: 'spring-setup', title: 'Switch to Spring Boot', content: <SpringBootSetup /> }],
+  ['react-and-quarkus', { id: 'react-quarkus-setup', title: 'Run React with Quarkus', content: <ReactQuarkusSetup /> }],
   ['postgres-and-production', { id: 'postgres-setup', title: 'Run the persistent tracker', content: <PostgresSetup /> }],
   ['booking-and-concurrency', { id: 'booking-setup', title: 'Run the booking lab', content: <BookingSetup /> }],
   ['spring-boot-and-quarkus', { id: 'quarkus-setup', title: 'Build both examples', content: <QuarkusSetup /> }],
@@ -271,6 +402,7 @@ function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: Le
       <nav className="lesson-nav" aria-label="On this page">
         <span>On this page</span>
         {setup && <a href={`#${setup.id}`}>{setup.title}</a>}
+        {lesson.review && <a href="#concepts-to-review">Concepts to review</a>}
         {lesson.examples.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
       </nav>
 
@@ -278,6 +410,20 @@ function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: Le
         <section className="lesson-section" id={setup.id} aria-labelledby={`${setup.id}-title`}>
           <h2 id={`${setup.id}-title`}>{setup.title}</h2>
           {setup.content}
+        </section>
+      )}
+
+      {lesson.review && (
+        <section className="lesson-section" id="concepts-to-review" aria-labelledby="concepts-title">
+          <h2 id="concepts-title">Concepts to review</h2>
+          <ul className="review-list">
+            {lesson.review.map(({ slug, section, concept, explanation }) => (
+              <li key={concept}>
+                <a href={lessonPath(slug, section)}>{concept}</a>
+                <p>{explanation}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -290,7 +436,9 @@ function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: Le
             <CodePanel key={filename} label={filename} value={source.trimEnd()} java={filename.endsWith('.java')} />
           ))}
           <h3>Run it in your terminal</h3>
-          {!setup && (
+          {example.runIn ? (
+            <p><a href={lessonPath(example.runIn.slug, example.runIn.section)}>{example.runIn.label}</a> before running this command from its project folder.</p>
+          ) : !setup && (
             <p>Save the code with the filename shown above. Run these commands from the directory containing that file.</p>
           )}
           <CodePanel label="Terminal" value={example.commands} />
@@ -317,6 +465,11 @@ const currentLesson = lessons[lessonIndex];
 document.title = `${currentLesson?.title ?? 'Lesson not found'} | Java Systems`;
 
 function App() {
+  useEffect(() => {
+    const section = document.getElementById(window.location.hash.slice(1));
+    section?.scrollIntoView();
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to lesson</a>

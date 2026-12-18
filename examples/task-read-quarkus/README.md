@@ -17,6 +17,8 @@ java "-Dcomparison.task-title=Compare runtimes" -jar target/quarkus-app/quarkus-
 
 Quarkus uses Jakarta REST’s `@Path`, `@GET`, and `@Produces`. Spring Boot’s Phase 5 version uses Spring MVC’s `@RestController` and `@GetMapping`. Both return records that Jackson serializes to the same fields. Compare `TaskResource.java` with `TaskController.java` in the Phase 5 Spring Boot download.
 
+To see the results in React, set `VITE_TASK_DATA_SOURCE=read-only-api` and `VITE_TASK_API_BASE_URL=http://localhost:8089` in the React tracker's `.env.local` file, then restart its development server. The tracker displays the returned task list and completion status. Quarkus enables CORS for the local tracker development and preview origins. [Quarkus CORS configuration](https://quarkus.io/version/3.40/guides/security-cors)
+
 ## Measure startup and compare the JSON
 
 Build the Phase 5 Spring Boot backend with `mvn package`. From this directory, run the following command. The default path assumes the Spring Boot project is in a sibling `task-api-spring` directory.

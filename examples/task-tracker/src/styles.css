@@ -156,6 +156,7 @@ h2 { margin: 0; font-size: 1.12rem; letter-spacing: -.025em; line-height: 1.3; }
 .task-title { font-weight: 590; overflow-wrap: anywhere; }
 .completed .task-title { color: var(--muted); }
 .done-label { padding: 5px 10px; border-radius: 30px; background: #ecf5ef; color: #2d614c; font-size: .78rem; font-weight: 680; }
+.open-label { color: var(--muted); font-size: .78rem; font-weight: 680; }
 
 .list-message {
   min-height: 145px;

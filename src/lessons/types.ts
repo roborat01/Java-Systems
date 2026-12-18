@@ -6,6 +6,7 @@ export type Example = {
   commands: string;
   output: string;
   note: string;
+  runIn?: { slug: string; section: string; label: string };
 };
 
 export type Lesson = {
@@ -14,4 +15,10 @@ export type Lesson = {
   category: string;
   description: string;
   examples: Example[];
+  review?: {
+    slug: string;
+    section?: string;
+    concept: string;
+    explanation: string;
+  }[];
 };
