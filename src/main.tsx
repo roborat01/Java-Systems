@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { Fragment, useEffect, useState } from 'react';
 import { Appearance } from './Appearance';
+import { BrandMark } from './BrandMark';
 import type { highlightCode } from './highlight-code';
 import { lessonGroups, lessonPath, lessons } from './lessons/catalog';
 import type { Lesson as LessonContent } from './lessons/types';
@@ -139,6 +140,7 @@ function JdkSetup() {
         <p>If a command is missing, check that your JDK’s <code>bin</code> directory is on your <code>PATH</code>, then reopen the terminal.</p>
         <a href="https://dev.java/learn/getting-started/">Read the Java setup guide <span aria-hidden="true">↗</span></a>
       </div>
+      <p>For more Java tutorials, see the <a href="https://dev.java/learn/">official Java learning reference</a>.</p>
     </>
   );
 }
@@ -495,13 +497,10 @@ function App() {
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="/">
-            <span className="brand-mark" aria-hidden="true">J</span>
+            <BrandMark />
             <span>Java Systems</span>
           </a>
-          <div className="header-actions">
-            <Appearance />
-            <a className="reference" href="https://dev.java/learn/">Java reference <span aria-hidden="true">↗</span></a>
-          </div>
+          <Appearance />
         </div>
       </header>
       <div className="layout">
