@@ -421,6 +421,16 @@ const lessonSetups = new Map([
   ['react-and-quarkus', { id: 'react-quarkus-setup', title: 'Run React with Quarkus', content: <ReactQuarkusSetup /> }],
   ['postgres-and-production', { id: 'postgres-setup', title: 'Run the persistent tracker', content: <PostgresSetup /> }],
   ['booking-and-concurrency', { id: 'booking-setup', title: 'Run the booking lab', content: <BookingSetup /> }],
+  ['inventory-with-mock-data', { id: 'inventory-setup', title: 'Run the inventory app', content: (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="React inventory app" filename="inventory.zip" />
+      </div>
+      <p>Extract the ZIP and open the <code>inventory</code> directory in a terminal. Use Node.js 22.12 or later in the Node 22 line, or Node.js 24 or later.</p>
+      <CodePanel label="Terminal" value={'npm ci\nnpm run dev'} />
+      <p>Open <a href="http://localhost:5175">localhost:5175</a>. Sign in as the local demo admin with <code>admin</code> / <code>admin</code>, or create a normal account. You can run the entire demo without Docker or a Java backend.</p>
+    </>
+  ) }],
   ['spring-boot-and-quarkus', { id: 'quarkus-setup', title: 'Build both examples', content: <QuarkusSetup /> }],
 ]);
 

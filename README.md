@@ -57,6 +57,10 @@ The [PostgreSQL API](examples/task-api-postgres/README.md) adds Flyway migration
 
 The [booking lab](examples/booking-lab/README.md) demonstrates a database-enforced reservation, idempotent retries, and a background confirmation job. The [Quarkus comparison](examples/task-read-quarkus/README.md) reproduces the Spring Boot task list endpoint and measures local startup. Find both downloads in the lessons at `/lessons/booking-and-concurrency` and `/lessons/spring-boot-and-quarkus`.
 
+## Run the inventory sample
+
+The [Inventory README](examples/inventory/README.md) explains how to try the React mock app and its two roles. The lesson at `/lessons/inventory-with-mock-data` includes a standalone download. The [API contract](examples/inventory/API.md) defines the behavior planned for Plain Java, Spring Boot, and Quarkus.
+
 ## Deploy to Vercel
 
 1. Commit and push the project to the remote repository.

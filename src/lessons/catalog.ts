@@ -5,6 +5,7 @@ import { behavioralCollaboration, behavioralDecisions } from './behavioral-patte
 import { coreJavaLessons, objectOrientedLessons } from './core-java';
 import { creationalPatterns, structuralPatterns } from './creational-and-structural-patterns';
 import { dependencyInjection, factoryMethodPattern, factoryPattern, singletonPattern } from './design-patterns';
+import { inventoryWithMockData } from './inventory-with-mock-data';
 import { librariesAndDependencies } from './libraries-and-dependencies';
 import { localDevelopment } from './local-development';
 import { mavenAndJUnit } from './maven-and-junit';
@@ -91,7 +92,7 @@ export const lessonGroups: LessonGroup[] = [
   {
     id: 'apps',
     title: 'Sample Apps',
-    items: [reactAndPlainJava, reactAndSpringBoot, reactAndQuarkus, postgresAndProduction, bookingAndConcurrency],
+    items: [reactAndPlainJava, reactAndSpringBoot, reactAndQuarkus, postgresAndProduction, bookingAndConcurrency, inventoryWithMockData],
   },
   { id: 'comparisons', title: 'Framework Comparisons', items: [springBootAndQuarkus] },
 ];
