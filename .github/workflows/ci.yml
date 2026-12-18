@@ -56,3 +56,24 @@ jobs:
           TASK_DATABASE_USER: tasks
           TASK_DATABASE_PASSWORD: ci-only
       - run: docker build examples/task-api-postgres
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: mvn -B -ntp -f examples/booking-lab/pom.xml package
+      - name: Check booking concurrency
+        env:
+          BOOKING_DATABASE_URL: jdbc:postgresql://localhost:5432/booking
+          BOOKING_DATABASE_USER: tasks
+          BOOKING_DATABASE_PASSWORD: ci-only
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$POSTGRES_CONTAINER" psql -U tasks -d tasks -c 'CREATE DATABASE booking'
+          java -jar examples/booking-lab/target/booking-lab.jar > "$RUNNER_TEMP/booking-lab.log" 2>&1 &
+          booking_pid=$!
+          trap 'kill "$booking_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8087/api/slots > /dev/null ||
+            { cat "$RUNNER_TEMP/booking-lab.log"; exit 1; }
+          node examples/booking-lab/check-bookings.mjs
+      - run: mvn -B -ntp -f examples/task-read-quarkus/pom.xml package
+      - run: node compare-task-read.mjs
+        working-directory: examples/task-read-quarkus

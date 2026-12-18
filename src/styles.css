@@ -221,6 +221,8 @@ pre code { font: inherit; }
 .request-comparison th, .request-comparison td { text-align: left; vertical-align: top; overflow-wrap: anywhere; padding: 9px; border-bottom: 1px solid var(--line); }
 .request-comparison thead { background: #ebf1e7; }
 .request-comparison td { color: var(--body); }
+.lesson-steps { padding-left: 23px; color: var(--body); line-height: 1.65; }
+.lesson-steps li + li { margin-top: 6px; }
 .output { margin-bottom: 14px; }
 .output > span { color: var(--green); }
 .output pre { margin-top: 4px; }

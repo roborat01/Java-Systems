@@ -198,12 +198,50 @@ function PostgresSetup() {
   );
 }
 
+function BookingSetup() {
+  return (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="Studio booking lab" filename="booking-lab.zip" />
+      </div>
+      <p>Extract the ZIP and open its folder in a terminal with JDK 21, Maven, Node.js, and Docker Compose.</p>
+      <CodePanel label="Terminal" value={'docker compose up -d --wait\nmvn package\njava -jar target/booking-lab.jar'} />
+      <p>Open <a href="http://localhost:8087">localhost:8087</a>, reserve a slot, and watch its confirmation. One Spring Boot app serves the browser UI and runs all three backend modules.</p>
+      <h3>Trace the booking flow</h3>
+      <ol className="lesson-steps">
+        <li>The catalog reads rooms, times, and availability for the browser.</li>
+        <li>The reservations module inserts the booking. PostgreSQL enforces one booking per slot.</li>
+        <li>The same transaction inserts a confirmation job. The worker processes it after commit, and the browser reads its status separately.</li>
+      </ol>
+      <p>A stale availability screen can show an already-booked slot. The reservation still goes through the database constraint. An uncertain response can be retried with the same key.</p>
+      <p>Keep these modules together while one team can deploy them comfortably. An independently scaled confirmation worker may help if queue delays mount or an external provider fails often. Splitting delivery adds retries, monitoring, and a delay between the booking and its confirmation.</p>
+    </>
+  );
+}
+
+function QuarkusSetup() {
+  return (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="Spring Boot backend" filename="task-api-spring.zip" />
+        <ProjectDownload title="Quarkus task reader" filename="task-read-quarkus.zip" />
+      </div>
+      <p>Extract both ZIPs side by side. Use JDK 21, Maven, and Node.js. Run <code>mvn package</code> in both project directories.</p>
+      <p>From the Quarkus project, start the packaged app. Keep the whole <code>target/quarkus-app</code> directory together. The Spring Boot comparison builds one executable JAR.</p>
+      <CodePanel label="Terminal" value="java -jar target/quarkus-app/quarkus-run.jar" />
+      <p>Open <a href="http://localhost:8089/api/tasks">localhost:8089/api/tasks</a>, then run the comparison below. The script starts its own processes on temporary local ports.</p>
+    </>
+  );
+}
+
 const lessonSetups = new Map([
   ['running-java', { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }],
   ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
   ['react-and-plain-java', { id: 'local-setup', title: 'Download and run the apps', content: <PlainJavaSetup /> }],
   ['react-and-spring-boot', { id: 'spring-setup', title: 'Switch to Spring Boot', content: <SpringBootSetup /> }],
   ['postgres-and-production', { id: 'postgres-setup', title: 'Run the persistent tracker', content: <PostgresSetup /> }],
+  ['booking-and-concurrency', { id: 'booking-setup', title: 'Run the booking lab', content: <BookingSetup /> }],
+  ['spring-boot-and-quarkus', { id: 'quarkus-setup', title: 'Build both examples', content: <QuarkusSetup /> }],
 ]);
 
 function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: LessonContent }) {

@@ -49,6 +49,10 @@ The [Spring Boot API](examples/task-api-spring/README.md) uses the same frontend
 
 The [PostgreSQL API](examples/task-api-postgres/README.md) adds Flyway migrations, private accounts, and a Docker Compose setup. The lesson at `/lessons/postgres-and-production` includes downloads and walks through JDBC, JPA, and debugging requests. The backend README covers a separate hosted tracker and API.
 
+## Run the system design labs
+
+The [booking lab](examples/booking-lab/README.md) demonstrates a database-enforced reservation, idempotent retries, and a background confirmation job. The [Quarkus comparison](examples/task-read-quarkus/README.md) reproduces the Spring Boot task list endpoint and measures local startup. Find both downloads in the lessons at `/lessons/booking-and-concurrency` and `/lessons/spring-boot-and-quarkus`.
+
 ## Deploy to Vercel
 
 1. Commit and push the project to the remote repository.

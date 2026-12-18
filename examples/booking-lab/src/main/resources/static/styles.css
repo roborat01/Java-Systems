@@ -1,0 +1,33 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #202130;
+  background: #f4f3f8;
+  --ink: #242235;
+  --muted: #625d73;
+  --purple: #5041ad;
+  --line: #e0ddea;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #242137; color: #fcfaff; }
+.header-inner, main { width: min(100%, 1040px); margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+.header-inner { min-height: 66px; display: flex; align-items: center; gap: 10px; }
+.mark { width: 22px; height: 22px; border-radius: 6px; background: #d9cdfc; border-top: 6px solid #aa94e6; }
+.header-detail { margin-left: auto; font-size: .8rem; color: #ded6ef; }
+main { padding-block: clamp(30px, 6vw, 67px); }
+.intro { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 24px; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); letter-spacing: -.07em; line-height: 1; margin: 0; }
+.intro p { color: var(--muted); margin: 10px 0 0; }
+.slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.slot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.slot h2 { font-size: 1rem; margin: 0 0 4px; }
+.slot time { color: var(--muted); font-size: .88rem; }
+button { background: var(--purple); border: 1px solid transparent; border-radius: 7px; color: white; padding: 7px 11px; min-height: 36px; font: 650 .85rem system-ui; cursor: pointer; }
+button:hover:not(:disabled) { background: #392d87; }
+button:focus-visible { outline: 2px solid #7662d2; outline-offset: 2px; }
+button:disabled { cursor: default; opacity: .72; }
+button.secondary, button.booked { background: #ebe6f6; border-color: #ded4ef; color: #403477; }
+button.secondary:hover:not(:disabled) { background: #ddd2f1; }
+#status:not(:empty) { padding: 12px; margin: 0 0 15px; border-radius: 8px; background: #e9e4f6; color: #3e326e; }
+#status[data-error="true"]:not(:empty) { background: #fae6eb; color: #80293e; }
+@media (max-width: 580px) { .slots { grid-template-columns: minmax(0, 1fr); } }

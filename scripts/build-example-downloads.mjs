@@ -29,6 +29,14 @@ const projects = [
     name: 'task-api-postgres',
     files: ['.dockerignore', '.env.example', '.gitignore', 'Dockerfile', 'README.md', 'compose.yaml', 'pom.xml'],
   },
+  {
+    name: 'booking-lab',
+    files: ['.gitignore', 'README.md', 'compose.yaml', 'pom.xml', 'check-bookings.mjs', 'experiments/ThreadComparison.java'],
+  },
+  {
+    name: 'task-read-quarkus',
+    files: ['.gitignore', 'README.md', 'pom.xml', 'compare-task-read.mjs'],
+  },
 ];
 
 async function readSources(directory) {

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A booking lab for the Java Systems course.">
+  <title>Studio Booking | Java Systems</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/booking.js" type="module"></script>
+</head>
+<body>
+  <header><div class="header-inner"><span class="mark" aria-hidden="true"></span><strong>Studio Booking</strong><span class="header-detail">Java Systems</span></div></header>
+  <main>
+    <div class="intro">
+      <div><h1>Book a studio</h1><p id="schedule">Times shown in UTC</p></div>
+      <button id="refresh" class="secondary" type="button">Refresh availability</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <section id="slots" class="slots" aria-label="Studio time slots"></section>
+    <template id="slot-template">
+      <article class="slot">
+        <div><h2></h2><time></time></div>
+        <button type="button"></button>
+      </article>
+    </template>
+  </main>
+</body>
+</html>
