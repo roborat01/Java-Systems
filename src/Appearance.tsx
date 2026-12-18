@@ -18,7 +18,7 @@ function applyPreference(name: 'theme' | 'mode', value: Theme | Mode) {
 }
 
 export function Appearance() {
-  const [theme, setTheme] = useState<Theme>(document.documentElement.dataset.theme === 'navy' ? 'navy' : 'forest');
+  const [theme, setTheme] = useState<Theme>(document.documentElement.dataset.theme === 'forest' ? 'forest' : 'navy');
   const [mode, setMode] = useState<Mode>(document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light');
   const picker = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);

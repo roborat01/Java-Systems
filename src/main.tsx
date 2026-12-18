@@ -79,10 +79,13 @@ function groupIsOpen(id: string) {
   }
 }
 
-function TopicList({ currentSlug }: { currentSlug?: string }) {
+function TopicList({ currentSlug, open, onToggle }: { currentSlug?: string; open: boolean; onToggle: () => void }) {
   return (
-    <aside className="curriculum" id="topics">
-      <nav aria-labelledby="topics-heading">
+    <aside className="curriculum" id="topics" tabIndex={-1} data-open={open}>
+      <button className="topics-toggle" type="button" aria-expanded={open} aria-controls="topics-menu" onClick={onToggle}>
+        Topics
+      </button>
+      <nav id="topics-menu" aria-labelledby="topics-heading">
         <h2 id="topics-heading">Topics</h2>
         {lessonGroups.map((group) => {
           const initialOpen = group.lessons.some(({ slug }) => slug === currentSlug) || groupIsOpen(group.id);
@@ -204,15 +207,17 @@ function SpringBootSetup() {
       <p>Keep React in API mode at <code>http://localhost:8080</code>. Refresh <a href="http://localhost:5174">localhost:5174</a>. A fresh Java process starts with an empty list because both servers store tasks in memory.</p>
 
       <h3>Compare the request flow</h3>
-      <table className="request-comparison">
-        <thead><tr><th scope="col">Step</th><th scope="col">Plain Java</th><th scope="col">Spring Boot</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Route</th><td>A handler checks the URL and method.</td><td>Spring MVC matches an annotated controller method.</td></tr>
-          <tr><th scope="row">Read and write JSON</th><td>The handler calls Jackson and writes the response bytes.</td><td>Message converters bind the request body and serialize the returned value.</td></tr>
-          <tr><th scope="row">Validate</th><td>The handler checks the input and writes errors.</td><td>An interceptor checks the ID and content type, the controller validates fields, and advice formats errors.</td></tr>
-          <tr><th scope="row">Store tasks</th><td>The server creates a store and passes it into the handler.</td><td>Spring creates a service and supplies it to the controller constructor.</td></tr>
-        </tbody>
-      </table>
+      <div className="table-scroll" role="region" aria-label="Request flow comparison" tabIndex={0}>
+        <table className="request-comparison">
+          <thead><tr><th scope="col">Step</th><th scope="col">Plain Java</th><th scope="col">Spring Boot</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Route</th><td>A handler checks the URL and method.</td><td>Spring MVC matches an annotated controller method.</td></tr>
+            <tr><th scope="row">Read and write JSON</th><td>The handler calls Jackson and writes the response bytes.</td><td>Message converters bind the request body and serialize the returned value.</td></tr>
+            <tr><th scope="row">Validate</th><td>The handler checks the input and writes errors.</td><td>An interceptor checks the ID and content type, the controller validates fields, and advice formats errors.</td></tr>
+            <tr><th scope="row">Store tasks</th><td>The server creates a store and passes it into the handler.</td><td>Spring creates a service and supplies it to the controller constructor.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h3>Run the same checks against either server</h3>
       <p>Start a fresh backend. In another terminal, run the included checker from your extracted backend folder. The checker adds two tasks. Restart before running it again or comparing the other backend.</p>
@@ -388,7 +393,7 @@ const lessonSetups = new Map([
   ['spring-boot-and-quarkus', { id: 'quarkus-setup', title: 'Build both examples', content: <QuarkusSetup /> }],
 ]);
 
-function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: LessonContent }) {
+function Lesson({ lesson, nextLesson, onOpenTopics }: { lesson: LessonContent; nextLesson?: LessonContent; onOpenTopics: () => void }) {
   const setup = lessonSetups.get(lesson.slug);
   const firstExample = lesson.examples[0];
   const previewCommand = firstExample.commands.split('\n').at(-1);
@@ -462,7 +467,7 @@ function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: Le
         </section>
       ))}
       <footer className="lesson-footer">
-        <a href="#topics">Back to topics <span aria-hidden="true">↑</span></a>
+        <a href="#topics" onClick={onOpenTopics}>Back to topics <span aria-hidden="true">↑</span></a>
         {nextLesson && (
           <a href={lessonPath(nextLesson.slug)}>Next: {nextLesson.title} <span aria-hidden="true">→</span></a>
         )}
@@ -477,6 +482,8 @@ const currentLesson = lessons[lessonIndex];
 document.title = `${currentLesson?.title ?? 'Lesson not found'} | Java Systems`;
 
 function App() {
+  const [topicsOpen, setTopicsOpen] = useState(() => window.location.hash === '#topics');
+
   useEffect(() => {
     const section = document.getElementById(window.location.hash.slice(1));
     section?.scrollIntoView();
@@ -498,8 +505,8 @@ function App() {
         </div>
       </header>
       <div className="layout">
-        <TopicList currentSlug={currentLesson?.slug} />
-        {currentLesson ? <Lesson lesson={currentLesson} nextLesson={lessons[lessonIndex + 1]} /> : (
+        <TopicList currentSlug={currentLesson?.slug} open={topicsOpen} onToggle={() => setTopicsOpen(open => !open)} />
+        {currentLesson ? <Lesson lesson={currentLesson} nextLesson={lessons[lessonIndex + 1]} onOpenTopics={() => setTopicsOpen(true)} /> : (
           <main id="main-content" className="missing-lesson">
             <h1>Lesson not found</h1>
             <p><a href={lessonPath(lessons[0].slug)}>Go to Running Java</a></p>

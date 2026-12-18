@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="navy">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Learn Java through practical examples, starting with your first program." />
     <title>Running Java | Java Systems</title>
@@ -15,7 +15,7 @@
       } catch {
         // Storage can be unavailable in restricted browsing contexts.
       }
-      document.documentElement.dataset.theme = theme === 'navy' ? 'navy' : 'forest';
+      document.documentElement.dataset.theme = theme === 'forest' ? 'forest' : 'navy';
       document.documentElement.dataset.mode = mode === 'light' || mode === 'dark'
         ? mode
         : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
