@@ -8,6 +8,9 @@ export const inventoryAndSpringBoot: Lesson = {
   category: 'Sample app',
   description: 'Switch the inventory backend to Spring MVC, Spring Security, and Spring Data JPA. Keep the same frontend, database, and uploaded images.',
   review: [
+    { slug: 'debugging-java', section: 'debugger-setup', concept: 'Debug a product request', explanation: 'Put a breakpoint in InventoryController.product() and follow the call to InventoryService.product().' },
+    { slug: 'optional-and-missing-values', section: 'empty-versus-zero', concept: 'Handle a missing product', explanation: 'The inventory service uses orElseThrow() to turn an empty repository result into a product-not-found error.' },
+    { slug: 'database-relationships-and-jpa', section: 'map-session-account', concept: 'Account and session cardinality', explanation: 'Trace the session entity’s @ManyToOne association and the PostgreSQL foreign key that enforces it.' },
     { slug: 'inventory-and-plain-java', section: 'inventory-http-client', concept: 'The existing inventory API', explanation: 'The React client still sends the same JSON and multipart requests through the Vite proxy.' },
     { slug: 'backend-patterns', section: 'repository', concept: 'Repository pattern', explanation: 'Spring Data implements the repository interfaces and the service controls the transaction.' },
     { slug: 'postgres-and-production', section: 'jpa-task-list', concept: 'JPA and database migrations', explanation: 'Flyway creates the schema and Hibernate validates the entity mappings against it.' },

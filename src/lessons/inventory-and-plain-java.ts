@@ -8,6 +8,7 @@ export const inventoryAndPlainJava: Lesson = {
   category: 'Sample app',
   description: 'Connect the existing React inventory to a JDK HTTP server. Use PostgreSQL for products, accounts, and sessions, and store images beside the local backend.',
   review: [
+    { slug: 'packages-and-access', section: 'use-an-import', concept: 'Packages and access', explanation: 'Find InventoryServer and the package-private classes it uses inside dev.javasystems.inventory.' },
     { slug: 'inventory-with-mock-data', section: 'inventory-client-contract', concept: 'The shared inventory contract', explanation: 'The same React screens call either the browser mock or the HTTP client.' },
     { slug: 'local-development', section: 'native-postgres', concept: 'PostgreSQL without Docker', explanation: 'Use the same local database tools with a separate inventory database and role.' },
     { slug: 'postgres-and-production', section: 'jdbc-task-list', concept: 'JDBC and prepared statements', explanation: 'The inventory API binds request data as query parameters, as in the task persistence example.' },

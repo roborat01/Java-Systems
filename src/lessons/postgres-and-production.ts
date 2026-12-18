@@ -8,6 +8,8 @@ export const postgresAndProduction: Lesson = {
   category: 'Backend development',
   description: 'Persist private tasks, compare JDBC with Spring Data JPA, and diagnose failed requests with logs and health checks.',
   review: [
+    { slug: 'jpa-fetching-and-n-plus-one', section: 'choose-a-fetch-plan', concept: 'Optional follow-up on JPA fetching', explanation: 'After studying the JPA query here, learn how to recognize N+1 queries when loading relationships.' },
+    { slug: 'database-relationships-and-jpa', section: 'choose-cardinality', concept: 'Database relationships and cardinality', explanation: 'Practice choosing foreign keys and mapping relationships before working with larger JPA models.' },
     { slug: 'libraries-and-dependencies', section: 'spring-managed-versions', concept: 'Managed versions and runtime scope', explanation: 'The Spring Boot parent manages the PostgreSQL driver version. Maven includes the driver at runtime.' },
     { slug: 'local-development', section: 'native-postgres', concept: 'Local PostgreSQL setup', explanation: 'Connect to a local or existing PostgreSQL server and verify the role that Flyway will use to create tables.' },
     { slug: 'interfaces-and-inheritance', section: 'compose-notifier', concept: 'OOP and interfaces', explanation: 'TaskService depends on the TaskRepository interface. Spring Data provides its implementation.' },

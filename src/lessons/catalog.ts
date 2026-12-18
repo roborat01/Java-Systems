@@ -4,16 +4,20 @@ import { backendPatterns } from './backend-patterns';
 import { behavioralCollaboration, behavioralDecisions } from './behavioral-patterns';
 import { coreJavaLessons, objectOrientedLessons } from './core-java';
 import { creationalPatterns, structuralPatterns } from './creational-and-structural-patterns';
+import { databaseRelationshipsAndJpa } from './database-relationships-and-jpa';
 import { dependencyInjection, factoryMethodPattern, factoryPattern, singletonPattern } from './design-patterns';
 import { inventoryAndPlainJava } from './inventory-and-plain-java';
 import { inventoryAndQuarkus } from './inventory-and-quarkus';
 import { inventoryAndSpringBoot } from './inventory-and-spring-boot';
 import { inventoryWithMockData } from './inventory-with-mock-data';
+import { javaAnnotations } from './java-annotations';
+import { debuggingJava, equalityAndHashing, genericsAndStreams, optionalAndMissingValues, packagesAndAccess } from './java-workshop';
 import { librariesAndDependencies } from './libraries-and-dependencies';
 import { localDevelopment } from './local-development';
 import { mavenAndJUnit } from './maven-and-junit';
 import { patternsAcrossLanguages } from './patterns-across-languages';
 import { patternGuides } from './pattern-guides';
+import { jpaFetching, jpaLifecycle, sqlJoins } from './persistence-workshop';
 import { postgresAndProduction } from './postgres-and-production';
 import { reactAndPlainJava } from './react-and-plain-java';
 import { reactAndQuarkus } from './react-and-quarkus';
@@ -61,8 +65,12 @@ function patternPages(family: Pick<Lesson, 'examples'>, category: string): Lesso
 }
 
 export const lessonGroups: LessonGroup[] = [
-  { id: 'foundations', title: 'Java Foundations', items: [runningJava, ...coreJavaLessons] },
-  { id: 'oop', title: 'Object-Oriented Java', items: objectOrientedLessons },
+  {
+    id: 'foundations',
+    title: 'Java Foundations',
+    items: [runningJava, ...coreJavaLessons, packagesAndAccess, debuggingJava, optionalAndMissingValues, genericsAndStreams, javaAnnotations],
+  },
+  { id: 'oop', title: 'Object-Oriented Java', items: [...objectOrientedLessons, equalityAndHashing] },
   {
     id: 'patterns',
     title: 'Design Patterns',
@@ -90,14 +98,21 @@ export const lessonGroups: LessonGroup[] = [
       backendPatterns,
     ],
   },
-  { id: 'backend', title: 'Backend Essentials', items: [mavenAndJUnit, librariesAndDependencies, localDevelopment, httpContracts] },
-  { id: 'advanced', title: 'Advanced Backend', items: [transactions, reliableWork] },
+  { id: 'backend', title: 'Backend Essentials', items: [mavenAndJUnit, librariesAndDependencies, localDevelopment, httpContracts, databaseRelationshipsAndJpa, sqlJoins] },
   {
     id: 'apps',
     title: 'Sample Apps',
     items: [reactAndPlainJava, reactAndSpringBoot, reactAndQuarkus, postgresAndProduction, bookingAndConcurrency, inventoryWithMockData, inventoryAndPlainJava, inventoryAndSpringBoot, inventoryAndQuarkus],
   },
   { id: 'comparisons', title: 'Framework Comparisons', items: [springBootAndQuarkus] },
+  {
+    id: 'advanced',
+    title: 'Advanced Topics',
+    items: [
+      { id: 'advanced-persistence', title: 'Persistence and performance', items: [jpaFetching, jpaLifecycle] },
+      { id: 'advanced-reliability', title: 'Concurrency and reliability', items: [transactions, reliableWork] },
+    ],
+  },
 ];
 
 export function groupLessons(group: LessonGroup): Lesson[] {

@@ -9,6 +9,7 @@ export const mavenAndJUnit: Lesson = {
   category: 'Java tooling',
   description: 'Build a small Java project and verify its task rules with unit tests.',
   review: [
+    { slug: 'java-annotations', section: 'read-runtime-metadata', concept: 'How annotations work', explanation: 'Read a custom annotation at runtime to see how tools can inspect metadata such as @Test.' },
     { slug: 'libraries-and-dependencies', section: 'direct-and-transitive', concept: 'Dependencies and scopes', explanation: 'Compare JUnit’s test scope with the Jackson libraries the task API needs to run.' },
   ],
   examples: [

@@ -390,8 +390,61 @@ function QuarkusSetup() {
   );
 }
 
+const sqlPracticeSetup = (
+  <p>Save each SQL file with the name shown and run the corresponding command with <code>psql</code>. Use a <a href={lessonPath('local-development', 'native-postgres')}>local PostgreSQL database and role</a> with permission to create temporary tables. Change the username, database, or port in the command if needed. Each lab rolls back its temporary tables when it finishes.</p>
+);
+
 const lessonSetups = new Map([
   ['running-java', { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }],
+  ['java-annotations', { id: 'read-annotations', title: 'Read an annotation', content: (
+    <>
+      <p><code>@Override</code> is checked by the compiler. JUnit reads <code>@Test</code> to discover tests. Spring reads <code>@GetMapping</code> to register HTTP routes. The annotation marks the code, and the compiler, a tool, or the framework supplies the behavior.</p>
+      <p>When declaring your own annotation, <code>@Target</code> controls where it can appear. <code>@Retention(SOURCE)</code> keeps it in the source, <code>CLASS</code> includes it in the class file without making it available to reflection, and <code>RUNTIME</code> allows reflection to read it. <code>CLASS</code> is the default.</p>
+      <p>Save each example with its displayed filename and run the commands in that directory with <a href={lessonPath('running-java', 'jdk-setup')}>JDK 21</a>. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/annotation/RetentionPolicy.html">Java retention policies</a></p>
+    </>
+  ) }],
+  ['debugging-java', { id: 'debugger-setup', title: 'Set up the Java debugger', content: (
+    <>
+      <p>Install the <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack">Extension Pack for Java</a> in VS Code. Save <code>DebugInventory.java</code> in a practice folder and open that folder. Start with a breakpoint in this small file before debugging a server. <a href="https://code.visualstudio.com/docs/java/java-debugging">VS Code Java debugging guide</a></p>
+      <p>To transfer the same skill to the inventory app, open the Spring Boot project in VS Code and run it in the debugger with the database settings from <a href={lessonPath('inventory-and-spring-boot', 'inventory-spring-setup')}>the inventory setup</a>. Put a breakpoint in <code>InventoryController.product()</code>, open a product in React, and step into <code>InventoryService.product()</code> to inspect the ID and lookup.</p>
+    </>
+  ) }],
+  ['sql-joins', { id: 'run-the-joins', title: 'Run the join examples', content: sqlPracticeSetup }],
+  ['jpa-fetching-and-n-plus-one', { id: 'choose-a-fetch-plan', title: 'Choose a fetch plan for one request', content: (
+    <>
+      {sqlPracticeSetup}
+      <p>N+1 means one query loads the parent list and a further query runs for each parent as code reads related data. Count queries for a specific request. For an account overview that needs every session object, a model with an <code>Account.sessions</code> association could use a fetch join. If the screen needs only the number of sessions, return that count in a summary DTO.</p>
+      <CodePanel label="Illustrative JPQL for a model with Account.sessions" language="sql" value="select a from Account a left join fetch a.sessions" />
+      <p>This query illustrates a bidirectional mapping. The inventory app currently navigates from sessions to accounts. Start with the SQL lab below to see how the result shape changes. <a href="https://docs.hibernate.org/orm/current/querylanguage/html_single/#association-fetching">Hibernate association fetching</a></p>
+    </>
+  ) }],
+  ['jpa-lifecycle-cascades-and-locking', { id: 'trace-entity-changes', title: 'Trace a change from the entity to the database', content: (
+    <>
+      {sqlPracticeSetup}
+      <p>An entity loaded in an active persistence context is managed. Hibernate tracks changes and can write them when it flushes, before the transaction commits. A rollback discards the database changes. An entity becomes detached when it leaves that context, so changing that instance alone after the transaction ends does not update the database.</p>
+      <p>Optimistic locking checks a version when saving. Pessimistic locking acquires a database lock during the transaction. Use a version check when users can edit stale copies, and decide how the application should respond to a conflict.</p>
+      <CodePanel label="Illustrative JPA field" language="java" value={'@Version\nprivate long version;'} />
+      <p>A real mapping also needs a version column in the database. The first lab below shows what the version check does in SQL. <a href="https://jakarta.ee/specifications/persistence/3.2/">Jakarta Persistence specification</a></p>
+    </>
+  ) }],
+  ['database-relationships-and-jpa', { id: 'choose-cardinality', title: 'Choose the relationship and its cardinality', content: (
+    <>
+      <p>Ask how many rows on each side may be related to one row on the other side. An account can have <strong>zero or more</strong> sessions. Each session has <strong>exactly one</strong> account. Check the minimum as well as the maximum. An optional relationship can have zero related rows.</p>
+      <div className="table-scroll" role="region" aria-label="Cardinality in PostgreSQL and JPA" tabIndex={0}>
+        <table className="request-comparison">
+          <thead><tr><th scope="col">Relationship</th><th scope="col">PostgreSQL</th><th scope="col">JPA</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One-to-one</th><td>A unique foreign key or a primary key that is also a foreign key. An account may have no profile row.</td><td><code>@OneToOne</code></td></tr>
+            <tr><th scope="row">One-to-many</th><td>The foreign key lives in the sessions table. Multiple rows can reference the same account.</td><td><code>@OneToMany</code> when navigating from an account to its sessions.</td></tr>
+            <tr><th scope="row">Many-to-one</th><td>The same foreign key viewed from the session. <code>NOT NULL</code> makes it required.</td><td><code>@ManyToOne</code> on the session’s account field.</td></tr>
+            <tr><th scope="row">Many-to-many</th><td>A join table holds both foreign keys. A primary key on the pair prevents duplicate links.</td><td><code>@ManyToMany</code>, or an entity for the join table when the relationship has its own data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The inventory app maps only the direction it needs. If you also add a sessions collection to the account, <code>@OneToMany(mappedBy = "account")</code> points to the Java field on <code>InventorySession</code> that owns the link. <code>mappedBy</code> takes a Java field name here. <code>@JoinColumn</code> takes the database column name.</p>
+      <p>For the SQL lab, save the displayed file and use <a href={lessonPath('local-development', 'native-postgres')}>a local PostgreSQL database and role</a> with permission to create temporary tables. For the Java example, use the existing inventory backend and its checker. <a href="https://www.postgresql.org/docs/17/ddl-constraints.html">PostgreSQL constraints</a> · <a href="https://jakarta.ee/specifications/persistence/3.2/">Jakarta Persistence specification</a></p>
+    </>
+  ) }],
   ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
   ['patterns-across-languages', { id: 'pattern-guide', title: 'What to learn first', content: (
     <>

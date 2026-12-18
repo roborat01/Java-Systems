@@ -6,6 +6,8 @@ The course starts with familiar frontend work, moves through Java and object-ori
 
 ## Lessons available
 
+For a first pass, work through Java Foundations and Object-Oriented Java, then try Backend Essentials alongside a sample app. The **Concepts to review** links in the app lessons point to the pieces you need. Use **Advanced Topics** after you can run the app and explain its request and database flow.
+
 ### Java Foundations
 
 | Lesson | What it covers |
@@ -16,6 +18,11 @@ The course starts with familiar frontend work, moves through Java and object-ori
 | [Methods and scope](https://java-systems-livid.vercel.app/lessons/methods-and-scope) | Pass parameters, return values, and control where variables are visible. |
 | [Arrays and collections](https://java-systems-livid.vercel.app/lessons/arrays-and-collections) | Store ordered values, use typed collections, and look up tasks by key. |
 | [Exceptions and validation](https://java-systems-livid.vercel.app/lessons/exceptions-and-validation) | Handle invalid input and enforce a method’s constraints. |
+| [Packages, imports, and access](https://java-systems-livid.vercel.app/lessons/packages-and-access) | Compile classes in two packages, use imports, and see what package-private access allows. |
+| [Debugging Java in VS Code](https://java-systems-livid.vercel.app/lessons/debugging-java) | Set a breakpoint, inspect variables, read a stack trace, and follow an inventory request. |
+| [Null, Optional, and missing values](https://java-systems-livid.vercel.app/lessons/optional-and-missing-values) | Handle an absent result and distinguish missing data from zero stock. |
+| [Generics, lambdas, and streams](https://java-systems-livid.vercel.app/lessons/generics-lambdas-and-streams) | Write a typed helper and follow an inventory stream through filtering, sorting, and aggregation. |
+| [Java annotations](https://java-systems-livid.vercel.app/lessons/java-annotations) | Compiler checks with `@Override`, custom annotations, targets, retention, and reading metadata with reflection. |
 
 ### Object-Oriented Java
 
@@ -24,6 +31,7 @@ The course starts with familiar frontend work, moves through Java and object-ori
 | [Classes and objects](https://java-systems-livid.vercel.app/lessons/classes-and-objects) | Constructors, encapsulation, and operations that control changes to an object. |
 | [Interfaces and inheritance](https://java-systems-livid.vercel.app/lessons/interfaces-and-inheritance) | Polymorphism, shared interfaces, and delegation through composition. |
 | [Records and immutability](https://java-systems-livid.vercel.app/lessons/records-and-immutability) | Value-like records, response objects, and protecting collections from outside changes. |
+| [Equality, hashing, and collections](https://java-systems-livid.vercel.app/lessons/equality-and-hashing) | Compare object references and values, and choose stable keys for maps and sets. |
 
 ### Design Patterns
 
@@ -43,13 +51,8 @@ The course covers the 23 classic object-oriented patterns, plus Simple factory a
 | [Libraries and dependencies](https://java-systems-livid.vercel.app/lessons/libraries-and-dependencies) | Reading a POM, scopes, direct and transitive dependencies, `dependency:tree`, Spring Boot starters, and Quarkus BOMs. |
 | [Local Java and PostgreSQL setup](https://java-systems-livid.vercel.app/lessons/local-development) | Check JDK and Maven, create a database and role, and connect from VS Code, pgAdmin, or `psql`. Docker Compose is an alternative for the database-backed projects. |
 | [HTTP and API contracts](https://java-systems-livid.vercel.app/lessons/http-and-api-contracts) | Request methods, JSON, status codes, and the frontend–backend contract. |
-
-### Advanced Backend
-
-| Lesson | What it covers |
-| --- | --- |
-| [Transactions and concurrency](https://java-systems-livid.vercel.app/lessons/transactions-and-concurrency) | Atomic updates and database constraints that protect a reservation under concurrent requests. |
-| [Retries and background jobs](https://java-systems-livid.vercel.app/lessons/retries-and-background-jobs) | Idempotent retries and deferring confirmation work with a transactional outbox. |
+| [Database relationships and JPA mapping](https://java-systems-livid.vercel.app/lessons/database-relationships-and-jpa) | Model cardinality with foreign keys, unique constraints, and join tables, then trace the inventory session’s JPA relationship. |
+| [SQL joins for Java developers](https://java-systems-livid.vercel.app/lessons/sql-joins) | Compare inner and left joins, retain accounts with zero sessions, and place filters correctly. |
 
 ### Sample Apps and Framework Comparisons
 
@@ -69,6 +72,15 @@ The course covers the 23 classic object-oriented patterns, plus Simple factory a
 
 The lesson app provides ZIP downloads and local run instructions for the sample projects. The React mock, plain Java, in-memory Spring Boot, and Quarkus samples can run without a database. The persistent tracker and booking lab can use local PostgreSQL, an existing PostgreSQL server, or Docker Compose.
 
+### Advanced Topics
+
+| Section | Lesson | What it covers |
+| --- | --- | --- |
+| Persistence and performance | [JPA fetching and the N+1 query problem](https://java-systems-livid.vercel.app/lessons/jpa-fetching-and-n-plus-one) | Count queries in a simulated N+1 SQL lab, then compare a fetch join with a summary projection. |
+| Persistence and performance | [JPA lifecycle, cascades, and locking](https://java-systems-livid.vercel.app/lessons/jpa-lifecycle-cascades-and-locking) | Managed entities and transaction boundaries, database and ORM cascades, and optimistic version checks. |
+| Concurrency and reliability | [Transactions and concurrency](https://java-systems-livid.vercel.app/lessons/transactions-and-concurrency) | Atomic updates and database constraints that protect a reservation under concurrent requests. |
+| Concurrency and reliability | [Retries and background jobs](https://java-systems-livid.vercel.app/lessons/retries-and-background-jobs) | Idempotent retries and deferring confirmation work with a transactional outbox. |
+
 ## Planned lessons
 
 ### Inventory sample app phases
@@ -81,6 +93,12 @@ The lesson app provides ZIP downloads and local run instructions for the sample 
 | 4. Quarkus backend | Available | Run the same React UI against Quarkus REST, CDI, Quarkus Security, and Panache. |
 
 **Inventory sample series complete.** The same React frontend runs with mock data or any of the three Java backends. The [shared checker](examples/inventory-api/check-inventory.mjs) lets readers verify each backend against the same behavior.
+
+### Additional practice
+
+| Planned lesson | Current coverage | Practice to add |
+| --- | --- | --- |
+| **Money and time in Java** | Sample apps use quantities and timestamps. | Add an inventory value report with BigDecimal and show how to represent an instant separately from a business date or local display time. |
 
 ### 1. Build and verify a service
 
