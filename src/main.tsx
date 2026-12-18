@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
+import { Appearance } from './Appearance';
 import { lessonPath, lessons } from './lessons/catalog';
 import type { Lesson as LessonContent } from './lessons/types';
 import './styles.css';
@@ -325,7 +326,10 @@ function App() {
             <span className="brand-mark" aria-hidden="true">J</span>
             <span>Java Systems</span>
           </a>
-          <a className="reference" href="https://dev.java/learn/">Java reference <span aria-hidden="true">↗</span></a>
+          <div className="header-actions">
+            <Appearance />
+            <a className="reference" href="https://dev.java/learn/">Java reference <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </header>
       <div className="layout">
