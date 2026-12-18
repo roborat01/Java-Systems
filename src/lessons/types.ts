@@ -15,6 +15,12 @@ export type Lesson = {
   category: string;
   description: string;
   examples: Example[];
+  patternGuide?: {
+    mechanics: string;
+    use: string;
+    tradeoff: string;
+    variation: string;
+  };
   review?: {
     slug: string;
     section?: string;

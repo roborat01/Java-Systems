@@ -9,17 +9,9 @@ import bookingFacade from './examples/patterns/BookingFacade.java?raw';
 import sharedTaskLabel from './examples/patterns/SharedTaskLabel.java?raw';
 import lazyReportProxy from './examples/patterns/LazyReportProxy.java?raw';
 import { javaExample } from './java-example';
-import type { Lesson } from './types';
 
-export const creationalPatterns: Lesson = {
+export const creationalPatterns = {
   slug: 'creational-patterns',
-  title: 'Creational patterns',
-  category: 'Design patterns',
-  description: 'Build objects with optional settings, create families of related objects, and start from configured prototypes. Together with Factory Method and Singleton, these are the five classic creational patterns.',
-  review: [
-    { slug: 'factory-pattern', section: 'factory-method', concept: 'Factory Method', explanation: 'A subclass supplies the object that its base class needs.' },
-    { slug: 'dependency-injection-and-singleton', section: 'singleton-scope', concept: 'Singleton', explanation: 'A class exposes one shared instance. The Spring example also explains the lifecycle of a singleton-scoped bean.' },
-  ],
   examples: [
     javaExample(
       'abstract-factory', 'Abstract Factory',
@@ -45,15 +37,8 @@ export const creationalPatterns: Lesson = {
   ],
 };
 
-export const structuralPatterns: Lesson = {
+export const structuralPatterns = {
   slug: 'structural-patterns',
-  title: 'Structural patterns',
-  category: 'Design patterns',
-  description: 'Compose classes and objects to adapt an interface, wrap behavior, share state, or organize a tree of work.',
-  review: [
-    { slug: 'interfaces-and-inheritance', section: 'compose-notifier', concept: 'Interfaces and composition', explanation: 'Most of these examples depend on a small interface and combine objects through delegation.' },
-    { slug: 'booking-and-concurrency', section: 'booking-setup', concept: 'Booking modules', explanation: 'Trace a reservation through the catalog, reservation module, and outbox in the real lab.' },
-  ],
   examples: [
     javaExample(
       'adapter', 'Adapter',

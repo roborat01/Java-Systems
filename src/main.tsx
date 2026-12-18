@@ -3,7 +3,8 @@ import { Fragment, useEffect, useState } from 'react';
 import { Appearance } from './Appearance';
 import { BrandMark } from './BrandMark';
 import type { highlightCode } from './highlight-code';
-import { lessonGroups, lessonPath, lessons } from './lessons/catalog';
+import { groupLessons, lessonGroups, lessonPath, lessons, movedPatternPath } from './lessons/catalog';
+import type { LessonGroup } from './lessons/catalog';
 import type { Lesson as LessonContent } from './lessons/types';
 import './styles.css';
 
@@ -80,6 +81,46 @@ function groupIsOpen(id: string) {
   }
 }
 
+function TopicGroup({ group, currentSlug }: { group: LessonGroup; currentSlug?: string }) {
+  const [open, setOpen] = useState(() =>
+    groupLessons(group).some(({ slug }) => slug === currentSlug) || groupIsOpen(group.id),
+  );
+
+  return (
+    <details
+      className="topic-group"
+      open={open}
+      onToggle={event => {
+        if (event.target !== event.currentTarget) return;
+        const isOpen = event.currentTarget.open;
+        if (isOpen === open) return;
+        setOpen(isOpen);
+        try {
+          localStorage.setItem(`java-systems-group-${group.id}`, isOpen ? 'open' : 'closed');
+        } catch {
+          // Topics can still be toggled when storage is unavailable.
+        }
+      }}
+    >
+      <summary>{group.title}</summary>
+      <ul className="lesson-links">
+        {group.items.map(item => 'items' in item ? (
+          <li className="topic-subgroup" key={item.id}>
+            <TopicGroup group={item} currentSlug={currentSlug} />
+          </li>
+        ) : (
+          <li key={item.slug}>
+            <a href={lessonPath(item.slug)} aria-current={item.slug === currentSlug ? 'page' : undefined}>
+              <span className="topic-marker" aria-hidden="true" />
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function TopicList({ currentSlug, open, onToggle }: { currentSlug?: string; open: boolean; onToggle: () => void }) {
   return (
     <aside className="curriculum" id="topics" tabIndex={-1} data-open={open}>
@@ -88,40 +129,9 @@ function TopicList({ currentSlug, open, onToggle }: { currentSlug?: string; open
       </button>
       <nav id="topics-menu" aria-labelledby="topics-heading">
         <h2 id="topics-heading">Topics</h2>
-        {lessonGroups.map((group) => {
-          const initialOpen = group.lessons.some(({ slug }) => slug === currentSlug) || groupIsOpen(group.id);
-          let lastOpen = initialOpen;
-
-          return (
-            <details
-              className="topic-group"
-              key={group.id}
-              open={initialOpen}
-              onToggle={(event) => {
-                const isOpen = event.currentTarget.open;
-                if (isOpen === lastOpen) return;
-                lastOpen = isOpen;
-                try {
-                  localStorage.setItem(`java-systems-group-${group.id}`, isOpen ? 'open' : 'closed');
-                } catch {
-                  // Topics can still be toggled when storage is unavailable.
-                }
-              }}
-            >
-              <summary>{group.title}</summary>
-              <ul className="lesson-links">
-                {group.lessons.map(({ slug, title }) => (
-                  <li key={slug}>
-                    <a href={lessonPath(slug)} aria-current={slug === currentSlug ? 'page' : undefined}>
-                      <span className="topic-marker" aria-hidden="true" />
-                      {title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          );
-        })}
+        {lessonGroups.map(group => (
+          <TopicGroup key={group.id} group={group} currentSlug={currentSlug} />
+        ))}
       </nav>
     </aside>
   );
@@ -385,7 +395,7 @@ const lessonSetups = new Map([
   ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
   ['patterns-across-languages', { id: 'pattern-guide', title: 'What to learn first', content: (
     <>
-      <p>Refactoring.Guru’s TypeScript and Java catalogs share the same 22 patterns. This course already covers those 22 and <a href={lessonPath('behavioral-patterns-decisions', 'interpreter')}>Interpreter</a>, the remaining classic Gang of Four pattern. Browse the <a href="https://refactoring.guru/design-patterns/typescript">TypeScript catalog</a> and the <a href="https://refactoring.guru/design-patterns/java">Java catalog</a> for more examples.</p>
+      <p>Refactoring.Guru’s TypeScript and Java catalogs share the same 22 patterns. This course already covers those 22 and <a href={lessonPath('interpreter')}>Interpreter</a>, the remaining classic Gang of Four pattern. Browse the <a href="https://refactoring.guru/design-patterns/typescript">TypeScript catalog</a> and the <a href="https://refactoring.guru/design-patterns/java">Java catalog</a> for more examples.</p>
       <ul className="lesson-steps">
         <li>Start with <strong>factories, Adapter, and Strategy</strong>. They help you switch implementations, integrate an API with a different interface, and pass in a rule that can change.</li>
         <li>Read <strong>Flyweight</strong> when repeated data creates measurable memory pressure, <strong>Visitor</strong> when you need several operations on a stable set of object types, and <strong>Interpreter</strong> when you have a small expression language to evaluate.</li>
@@ -440,6 +450,7 @@ function Lesson({ lesson, nextLesson, onOpenTopics }: { lesson: LessonContent; n
       <nav className="lesson-nav" aria-label="On this page">
         <span>On this page</span>
         {setup && <a href={`#${setup.id}`}>{setup.title}</a>}
+        {lesson.patternGuide && <a href="#using-the-pattern">Using this pattern</a>}
         {lesson.review && <a href="#concepts-to-review">Concepts to review</a>}
         {lesson.examples.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
       </nav>
@@ -448,6 +459,18 @@ function Lesson({ lesson, nextLesson, onOpenTopics }: { lesson: LessonContent; n
         <section className="lesson-section" id={setup.id} aria-labelledby={`${setup.id}-title`}>
           <h2 id={`${setup.id}-title`}>{setup.title}</h2>
           {setup.content}
+        </section>
+      )}
+
+      {lesson.patternGuide && (
+        <section className="lesson-section" id="using-the-pattern" aria-labelledby="pattern-guide-title">
+          <h2 id="pattern-guide-title">Using this pattern</h2>
+          <h3>How it works</h3>
+          <p>{lesson.patternGuide.mechanics}</p>
+          <h3>When it helps</h3>
+          <p>{lesson.patternGuide.use}</p>
+          <h3>Trade-offs</h3>
+          <p>{lesson.patternGuide.tradeoff}</p>
         </section>
       )}
 
@@ -485,6 +508,12 @@ function Lesson({ lesson, nextLesson, onOpenTopics }: { lesson: LessonContent; n
             <pre><code>{example.output}</code></pre>
           </div>
           <p>{example.note}</p>
+          {lesson.patternGuide && (
+            <>
+              <h3>Try a variation</h3>
+              <p>{lesson.patternGuide.variation}</p>
+            </>
+          )}
         </section>
       ))}
       <footer className="lesson-footer">
@@ -497,6 +526,13 @@ function Lesson({ lesson, nextLesson, onOpenTopics }: { lesson: LessonContent; n
   );
 }
 
+const oldPathname = window.location.pathname.replace(/\/$/, '') || '/';
+const movedPath = movedPatternPath(oldPathname, window.location.hash);
+if (movedPath) {
+  const url = new URL(movedPath, window.location.origin);
+  url.search = window.location.search;
+  window.history.replaceState(window.history.state, '', url);
+}
 const pathname = window.location.pathname.replace(/\/$/, '') || '/';
 const lessonIndex = pathname === '/' ? 0 : lessons.findIndex(({ slug }) => lessonPath(slug) === pathname);
 const currentLesson = lessons[lessonIndex];

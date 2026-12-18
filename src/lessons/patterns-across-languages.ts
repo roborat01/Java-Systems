@@ -8,14 +8,14 @@ import type { Lesson } from './types';
 
 export const patternsAcrossLanguages: Lesson = {
   slug: 'patterns-across-languages',
-  title: 'Patterns from TypeScript to Java',
+  title: 'Design Pattern Examples',
   category: 'Design patterns',
-  description: 'Bring your frontend experience to Java. Compare a reader factory, an adapter, and a sorting strategy across both languages.',
+  description: 'Compare a reader factory, an adapter, and a sorting strategy in Java and TypeScript.',
   review: [
-    { slug: 'factory-pattern', section: 'factory-method', concept: 'Factory Method', explanation: 'A simple factory chooses an implementation in one place. Factory Method lets each subclass choose the object used by a shared workflow.' },
-    { slug: 'behavioral-patterns-collaboration', section: 'observer', concept: 'Observer', explanation: 'Connect the event listeners you use on the frontend to Java callbacks that react when a task is completed.' },
-    { slug: 'creational-patterns', section: 'builder', concept: 'Builder', explanation: 'Learn why a Java builder can help when you would pass a named options object in TypeScript.' },
-    { slug: 'dependency-injection-and-singleton', section: 'singleton-scope', concept: 'Singleton and shared scope', explanation: 'Compare a Java enum singleton with how Spring provides one bean instance per definition in a container.' },
+    { slug: 'factory-method', section: 'factory-method', concept: 'Factory Method', explanation: 'A simple factory chooses an implementation in one place. Factory Method lets each subclass choose the object used by a shared workflow.' },
+    { slug: 'observer', section: 'observer', concept: 'Observer', explanation: 'Connect the event listeners you use on the frontend to Java callbacks that react when a task is completed.' },
+    { slug: 'builder', section: 'builder', concept: 'Builder', explanation: 'Learn why a Java builder can help when you would pass a named options object in TypeScript.' },
+    { slug: 'singleton', section: 'singleton-scope', concept: 'Singleton and shared scope', explanation: 'Compare a Java enum singleton with how Spring provides one bean instance per definition in a container.' },
   ],
   examples: [
     {

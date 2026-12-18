@@ -8,10 +8,10 @@ export const bookingAndConcurrency: Lesson = {
   category: 'System design',
   description: 'Build a booking flow that holds up when two people reserve the same slot or one client retries.',
   review: [
-    { slug: 'behavioral-patterns-decisions', section: 'command', concept: 'Command and queued work', explanation: 'Compare the Command example’s in-memory queue with the booking lab’s persisted confirmation jobs.' },
+    { slug: 'command', section: 'command', concept: 'Command and queued work', explanation: 'Compare the Command example’s in-memory queue with the booking lab’s persisted confirmation jobs.' },
     { slug: 'local-development', section: 'native-postgres', concept: 'Local PostgreSQL setup', explanation: 'Run the lab against a PostgreSQL database you install locally or already have access to.' },
     { slug: 'records-and-immutability', section: 'task-views', concept: 'OOP and immutable records', explanation: 'The booking and slot responses use records to carry values across module boundaries.' },
-    { slug: 'dependency-injection-and-singleton', section: 'constructor-injection', concept: 'Constructor injection and shared beans', explanation: 'BookingService receives its catalog, database client, and outbox through its constructor. The Spring services use the default singleton scope and keep booking state in PostgreSQL.' },
+    { slug: 'dependency-injection', section: 'constructor-injection', concept: 'Constructor injection and shared beans', explanation: 'BookingService receives its catalog, database client, and outbox through its constructor. The Spring services use the default singleton scope and keep booking state in PostgreSQL.' },
     { slug: 'transactions-and-concurrency', section: 'database-transaction', concept: 'Transactions and concurrency', explanation: 'The database protects a slot from competing inserts and commits a booking with its pending job.' },
     { slug: 'retries-and-background-jobs', section: 'transactional-outbox', concept: 'Idempotency and the transactional outbox', explanation: 'A retry can return the same booking while the worker processes the confirmation independently.' },
   ],

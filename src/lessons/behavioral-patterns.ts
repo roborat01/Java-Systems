@@ -10,17 +10,9 @@ import strategy from './examples/patterns/TaskSortStrategy.java?raw';
 import template from './examples/patterns/ReportTemplate.java?raw';
 import visitor from './examples/patterns/WorkItemVisitor.java?raw';
 import { javaExample } from './java-example';
-import type { Lesson } from './types';
 
-export const behavioralDecisions: Lesson = {
+export const behavioralDecisions = {
   slug: 'behavioral-patterns-decisions',
-  title: 'Behavioral patterns · Decisions and requests',
-  category: 'Design patterns',
-  description: 'Pass requests through checks, queue an operation, switch behavior with state, and vary algorithms or workflow steps.',
-  review: [
-    { slug: 'factory-pattern', section: 'factory-method', concept: 'Factory Method', explanation: 'The base class in the factory example controls the rendering flow and delegates creation to a subclass. Template Method applies that idea to steps in a workflow.' },
-    { slug: 'retries-and-background-jobs', section: 'transactional-outbox', concept: 'Jobs that survive process restarts', explanation: 'The booking lab persists its work in PostgreSQL. The small Command example uses an in-memory queue.' },
-  ],
   examples: [
     javaExample(
       'chain-of-responsibility', 'Chain of Responsibility',
@@ -67,11 +59,8 @@ export const behavioralDecisions: Lesson = {
   ],
 };
 
-export const behavioralCollaboration: Lesson = {
+export const behavioralCollaboration = {
   slug: 'behavioral-patterns-collaboration',
-  title: 'Behavioral patterns · Object collaboration',
-  category: 'Design patterns',
-  description: 'Traverse a collection, coordinate peers, restore state, notify subscribers, and define operations across a family of object types.',
   examples: [
     javaExample(
       'iterator', 'Iterator',

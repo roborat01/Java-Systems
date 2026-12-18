@@ -10,7 +10,7 @@ export const springBootAndQuarkus: Lesson = {
   review: [
     { slug: 'http-and-api-contracts', section: 'get-request', concept: 'HTTP contracts', explanation: 'The comparison checks that both GET endpoints return the same task-array JSON.' },
     { slug: 'records-and-immutability', section: 'task-views', concept: 'Records and immutability', explanation: 'Both samples use a Task record for their response shape.' },
-    { slug: 'dependency-injection-and-singleton', section: 'constructor-injection', concept: 'Dependency injection', explanation: 'Spring supplies the task service and Quarkus CDI supplies the sample configuration.' },
+    { slug: 'dependency-injection', section: 'constructor-injection', concept: 'Dependency injection', explanation: 'Spring supplies the task service and Quarkus CDI supplies the sample configuration.' },
   ],
   examples: [
     {

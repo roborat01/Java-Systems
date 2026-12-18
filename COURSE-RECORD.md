@@ -1,0 +1,103 @@
+# Java Systems course record
+
+This record follows the lesson catalog in the repository. It lists the material available here and the proposed order for future lessons. Lesson links point to the course site. Repository changes appear there after deployment.
+
+The course starts with familiar frontend work, moves through Java and object-oriented design, and builds up to running and diagnosing a backend. The [original phase plan](PLAN.md) records the milestones that shaped the first release.
+
+## Lessons available
+
+### Java Foundations
+
+| Lesson | What it covers |
+| --- | --- |
+| [Running Java](https://java-systems-livid.vercel.app/lessons/running-java) | Install the JDK, compile with `javac`, run with `java`, and pass command-line arguments. |
+| [Variables and types](https://java-systems-livid.vercel.app/lessons/variables-and-types) | Primitive values, strings, normalization, and equality. |
+| [Conditionals and loops](https://java-systems-livid.vercel.app/lessons/conditionals-and-loops) | Branch on task status and repeat work with loops. |
+| [Methods and scope](https://java-systems-livid.vercel.app/lessons/methods-and-scope) | Pass parameters, return values, and control where variables are visible. |
+| [Arrays and collections](https://java-systems-livid.vercel.app/lessons/arrays-and-collections) | Store ordered values, use typed collections, and look up tasks by key. |
+| [Exceptions and validation](https://java-systems-livid.vercel.app/lessons/exceptions-and-validation) | Handle invalid input and enforce a method’s constraints. |
+
+### Object-Oriented Java
+
+| Lesson | What it covers |
+| --- | --- |
+| [Classes and objects](https://java-systems-livid.vercel.app/lessons/classes-and-objects) | Constructors, encapsulation, and operations that control changes to an object. |
+| [Interfaces and inheritance](https://java-systems-livid.vercel.app/lessons/interfaces-and-inheritance) | Polymorphism, shared interfaces, and delegation through composition. |
+| [Records and immutability](https://java-systems-livid.vercel.app/lessons/records-and-immutability) | Value-like records, response objects, and protecting collections from outside changes. |
+
+### Design Patterns
+
+The course covers the 23 classic object-oriented patterns, plus Simple factory and patterns used in the sample backends. Each classic pattern page includes a runnable Java example, trade-offs, and a variation to try.
+
+- **Start here.** [Design Pattern Examples](https://java-systems-livid.vercel.app/lessons/patterns-across-languages) compares Simple factory, Adapter, and Strategy side by side in Java and TypeScript.
+- **Creational.** [Simple factory](https://java-systems-livid.vercel.app/lessons/factory-pattern), [Factory Method](https://java-systems-livid.vercel.app/lessons/factory-method), [Abstract Factory](https://java-systems-livid.vercel.app/lessons/abstract-factory), [Builder](https://java-systems-livid.vercel.app/lessons/builder), [Prototype](https://java-systems-livid.vercel.app/lessons/prototype), and [Singleton](https://java-systems-livid.vercel.app/lessons/singleton).
+- **Structural.** [Adapter](https://java-systems-livid.vercel.app/lessons/adapter), [Bridge](https://java-systems-livid.vercel.app/lessons/bridge), [Composite](https://java-systems-livid.vercel.app/lessons/composite), [Decorator](https://java-systems-livid.vercel.app/lessons/decorator), [Facade](https://java-systems-livid.vercel.app/lessons/facade), [Flyweight](https://java-systems-livid.vercel.app/lessons/flyweight), and [Proxy](https://java-systems-livid.vercel.app/lessons/proxy).
+- **Behavioral.** [Chain of Responsibility](https://java-systems-livid.vercel.app/lessons/chain-of-responsibility), [Command](https://java-systems-livid.vercel.app/lessons/command), [Interpreter](https://java-systems-livid.vercel.app/lessons/interpreter), [State](https://java-systems-livid.vercel.app/lessons/state), [Strategy](https://java-systems-livid.vercel.app/lessons/strategy), [Template Method](https://java-systems-livid.vercel.app/lessons/template-method), [Iterator](https://java-systems-livid.vercel.app/lessons/iterator), [Mediator](https://java-systems-livid.vercel.app/lessons/mediator), [Memento](https://java-systems-livid.vercel.app/lessons/memento), [Observer](https://java-systems-livid.vercel.app/lessons/observer), and [Visitor](https://java-systems-livid.vercel.app/lessons/visitor).
+- **Backend patterns.** [Dependency injection](https://java-systems-livid.vercel.app/lessons/dependency-injection) shows constructor injection in plain Java and connects it to Spring and Quarkus. [Patterns in Java backends](https://java-systems-livid.vercel.app/lessons/backend-patterns) introduces Repository and DTOs and points to the MVC and Transactional Outbox examples.
+
+### Backend Essentials
+
+| Lesson | What it covers |
+| --- | --- |
+| [Maven and JUnit](https://java-systems-livid.vercel.app/lessons/maven-and-junit) | Maven project layout and tests for task completion and validation. |
+| [Libraries and dependencies](https://java-systems-livid.vercel.app/lessons/libraries-and-dependencies) | Reading a POM, scopes, direct and transitive dependencies, `dependency:tree`, Spring Boot starters, and Quarkus BOMs. |
+| [Local Java and PostgreSQL setup](https://java-systems-livid.vercel.app/lessons/local-development) | Check JDK and Maven, create a database and role, and connect from VS Code, pgAdmin, or `psql`. Docker Compose is an alternative for the database-backed projects. |
+| [HTTP and API contracts](https://java-systems-livid.vercel.app/lessons/http-and-api-contracts) | Request methods, JSON, status codes, and the frontend–backend contract. |
+
+### Advanced Backend
+
+| Lesson | What it covers |
+| --- | --- |
+| [Transactions and concurrency](https://java-systems-livid.vercel.app/lessons/transactions-and-concurrency) | Atomic updates and database constraints that protect a reservation under concurrent requests. |
+| [Retries and background jobs](https://java-systems-livid.vercel.app/lessons/retries-and-background-jobs) | Idempotent retries and deferring confirmation work with a transactional outbox. |
+
+### Sample Apps and Framework Comparisons
+
+| Lesson or project | What it covers | Local guide |
+| --- | --- | --- |
+| React task tracker | Mock data, API client selection, and loading, success, empty, and error states. | [React tracker README](examples/task-tracker/README.md) |
+| [React and plain Java](https://java-systems-livid.vercel.app/lessons/react-and-plain-java) | JDK HTTP server, Jackson, validation, and an in-memory task store. | [Plain Java API README](examples/task-api/README.md) |
+| [React and Spring Boot](https://java-systems-livid.vercel.app/lessons/react-and-spring-boot) | Spring MVC, service injection, and the same task contract on an in-memory backend. | [Spring Boot API README](examples/task-api-spring/README.md) |
+| [React and Quarkus](https://java-systems-livid.vercel.app/lessons/react-and-quarkus) | A read-only task endpoint, CDI, and cross-origin frontend access. | [Quarkus task reader README](examples/task-read-quarkus/README.md) |
+| [PostgreSQL and production](https://java-systems-livid.vercel.app/lessons/postgres-and-production) | Persistence, private accounts, JWT sign-in, Flyway, JDBC versus JPA, health checks, and request logs. | [PostgreSQL API README](examples/task-api-postgres/README.md) |
+| [Booking and concurrency](https://java-systems-livid.vercel.app/lessons/booking-and-concurrency) | Modular-monolith boundaries, booking races, idempotency, confirmation jobs, and a virtual-thread experiment. | [Booking lab README](examples/booking-lab/README.md) |
+| [Spring Boot and Quarkus](https://java-systems-livid.vercel.app/lessons/spring-boot-and-quarkus) | Compare the same read-only contract, packaging, and local startup. | [Comparison instructions](examples/task-read-quarkus/README.md) |
+
+The lesson app provides ZIP downloads and local run instructions for the sample projects. The React mock, plain Java, in-memory Spring Boot, and Quarkus samples can run without a database. The persistent tracker and booking lab can use local PostgreSQL, an existing PostgreSQL server, or Docker Compose.
+
+## Planned lessons
+
+### 1. Build and verify a service
+
+| Lesson | Practical outcome |
+| --- | --- |
+| **OpenAPI and evolving an HTTP contract** | Describe the task API, generate TypeScript types, and ship a compatible response change without breaking the React tracker. |
+| **Spring Boot integration testing** | Add API tests for validation, ownership, and persistence. Show a Docker-free PostgreSQL test setup and an optional Testcontainers workflow. |
+| **PostgreSQL query plans and indexing** | Seed a larger task list, compare `EXPLAIN ANALYZE` before and after an index, and implement stable pagination. |
+| **OAuth 2.0, OpenID Connect, and service authorization** | Connect a local identity provider to the tracker, validate tokens in Spring Security, and verify access by account and role. |
+
+### 2. Operate a backend
+
+| Lesson | Practical outcome |
+| --- | --- |
+| **Observability with OpenTelemetry** | Follow a request through logs, metrics, and a trace. Reproduce a slow database call and identify where the time was spent. |
+| **Load testing and JVM profiling** | Record latency, throughput, and errors under a repeatable workload. Use Java Flight Recorder to investigate a bottleneck before comparing platform and virtual threads. |
+| **CI/CD and safe database changes** | Build and test an artifact in CI, deploy it to a staging environment, and practice recovery from a failed application release and a forward database migration. |
+| **Production configuration and incident response** | Set service configuration per environment, define health and readiness checks, and use a short runbook to diagnose a failed deployment. |
+
+### 3. Evolve the system under load
+
+| Lesson | Practical outcome |
+| --- | --- |
+| **Caching with Redis** | Cache booking availability reads, compare latency and staleness, and verify that the database still owns the reservation decision. |
+| **Messaging and the transactional outbox** | Move confirmations from database polling to one message broker. Demonstrate duplicate delivery, idempotent consumers, and replay after a failure. |
+| **Modular boundaries and service extraction** | Add architecture checks to the booking lab. Compare keeping the confirmation worker in the monolith with extracting it as a separately deployed process. |
+| **Modern Java and runtime choices** | Compare a Java version upgrade or a Quarkus native build with the existing JVM deployment using startup, memory, and maintainability measurements. |
+
+**Suggested next lesson:** OpenAPI and evolving an HTTP contract. It builds directly on the React tracker and existing task API while setting up the integration testing lessons.
+
+## Keep this record current
+
+Use the [lesson catalog](src/lessons/catalog.ts) to check titles, routes, and sidebar placement. When a planned lesson ships, move it into **Lessons available** and link its app page and sample README where relevant. Carry forward the outstanding work if a lesson is only partially covered.
+
+Keep using runnable code, expected output, and local run instructions as the primary learning format. When a new lab uses containers, record the Docker-free setup where one is available. Quizzes and exams remain outside the current course format.

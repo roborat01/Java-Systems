@@ -2,6 +2,8 @@
 
 A Java lesson app for frontend developers. Start by setting up Java, then learn the language, object-oriented programming, and unit testing through task-tracker examples.
 
+See the [course record](COURSE-RECORD.md) for the current lesson inventory and advanced lesson backlog.
+
 ## Run the site locally
 
 Use Node.js 22.12 or newer in the Node 22 release line, or Node.js 24 or newer.

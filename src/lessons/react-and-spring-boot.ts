@@ -10,7 +10,7 @@ export const reactAndSpringBoot: Lesson = {
     { slug: 'libraries-and-dependencies', section: 'spring-managed-versions', concept: 'Spring Boot starters', explanation: 'The Spring Boot parent manages the web starter version. Trace that same starter in the persistent API’s dependency tree.' },
     { slug: 'http-and-api-contracts', concept: 'HTTP contracts', explanation: 'Both servers return the same task JSON and statuses, so switching servers needs no change in React.' },
     { slug: 'classes-and-objects', section: 'task-lifecycle', concept: 'OOP and encapsulation', explanation: 'TaskService owns the task collection. The controller calls its methods to operate on it.' },
-    { slug: 'dependency-injection-and-singleton', section: 'singleton-scope', concept: 'Constructor injection and singleton scope', explanation: 'Spring injects TaskService into TaskController. The default singleton scope shares one service instance per bean definition and container.' },
+    { slug: 'singleton', section: 'singleton-scope', concept: 'Constructor injection and singleton scope', explanation: 'Spring injects TaskService into TaskController. The default singleton scope shares one service instance per bean definition and container.' },
     { slug: 'factory-pattern', section: 'simple-factory', concept: 'Client factories', explanation: 'The React tracker chooses a client at startup and creates it with a factory function.' },
   ],
   examples: [

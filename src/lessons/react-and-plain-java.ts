@@ -10,7 +10,7 @@ export const reactAndPlainJava: Lesson = {
     { slug: 'libraries-and-dependencies', section: 'direct-and-transitive', concept: 'Jackson and transitive dependencies', explanation: 'The Maven project declares Jackson Databind for JSON and JUnit for tests.' },
     { slug: 'http-and-api-contracts', concept: 'HTTP contracts', explanation: 'React sends GET, POST, and PATCH. The handler validates each request and writes JSON and an HTTP status.' },
     { slug: 'classes-and-objects', section: 'task-lifecycle', concept: 'OOP and encapsulation', explanation: 'TaskStore keeps the task map private and exposes operations for listing, adding, and completing tasks.' },
-    { slug: 'dependency-injection-and-singleton', section: 'constructor-injection', concept: 'Constructor injection', explanation: 'TaskServer creates one store per server and passes it to TaskHandler as a constructor argument.' },
+    { slug: 'dependency-injection', section: 'constructor-injection', concept: 'Constructor injection', explanation: 'TaskServer creates one store per server and passes it to TaskHandler as a constructor argument.' },
     { slug: 'factory-pattern', section: 'simple-factory', concept: 'Simple factories', explanation: 'React uses createHttpClient to assemble the HTTP client. TaskServer.start creates and configures the Java server.' },
   ],
   examples: [

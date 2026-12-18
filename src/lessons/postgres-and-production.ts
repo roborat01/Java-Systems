@@ -14,7 +14,7 @@ export const postgresAndProduction: Lesson = {
     { slug: 'backend-patterns', section: 'repository', concept: 'Repository', explanation: 'TaskRepository gives the service owner-scoped queries without exposing JDBC details.' },
     { slug: 'backend-patterns', section: 'dto', concept: 'Data Transfer Object (DTO)', explanation: 'The API turns each stored TaskEntity into a Task response record before serializing it.' },
     { slug: 'classes-and-objects', section: 'task-lifecycle', concept: 'Encapsulation', explanation: 'TaskEntity exposes markComplete() as the operation that changes its private completion state.' },
-    { slug: 'dependency-injection-and-singleton', section: 'singleton-scope', concept: 'Shared Spring beans', explanation: 'Spring injects the repository into a singleton-scoped service. Request-specific task state lives in PostgreSQL.' },
+    { slug: 'singleton', section: 'singleton-scope', concept: 'Shared Spring beans', explanation: 'Spring injects the repository into a singleton-scoped service. Request-specific task state lives in PostgreSQL.' },
     { slug: 'factory-pattern', section: 'simple-factory', concept: 'Client factories', explanation: 'React creates the HTTP client with createHttpClient and supplies the signed-in account’s token for requests.' },
     { slug: 'transactions-and-concurrency', section: 'database-transaction', concept: 'Transactions', explanation: 'The service puts the lookup and completion update inside a write transaction scoped to the signed-in user.' },
   ],
