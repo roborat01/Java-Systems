@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Appearance } from './Appearance';
+import type { highlightCode } from './highlight-code';
 import { lessonGroups, lessonPath, lessons } from './lessons/catalog';
 import type { Lesson as LessonContent } from './lessons/types';
 import './styles.css';
@@ -31,21 +32,32 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   );
 }
 
-function JavaSource({ source }: { source: string }) {
-  const tokens = source.split(/("[^"\n]*"|\b(?:public|private|final|class|static|void|if|return|switch|case|default|for|boolean|double|int|try|catch|throw|new|this|interface|implements|extends|super|record|import|package|true|false|null|String|System)\b)/g);
+function CodeSource({ source, label, language }: { source: string; label: string; language?: string }) {
+  const [tokens, setTokens] = useState<ReturnType<typeof highlightCode>>(null);
 
-  return tokens.map((token, index) => {
-    if (index % 2 === 0) return token;
+  useEffect(() => {
+    let active = true;
+    import('./highlight-code')
+      .then(({ highlightCode }) => {
+        if (active) setTokens(highlightCode(source, label, language));
+      })
+      .catch(() => {
+        // Keep the source readable and copyable if highlighting is unavailable.
+      });
+    return () => { active = false; };
+  }, [source, label, language]);
 
-    return (
-      <span key={index} className={token.startsWith('"') ? 'token-string' : 'token-keyword'}>
-        {token}
-      </span>
-    );
-  });
+  return tokens ? tokens.map((line, index) => (
+    <Fragment key={index}>
+      {index > 0 && '\n'}
+      {line.map(({ content, color }, tokenIndex) => (
+        <span key={tokenIndex} style={{ color }}>{content}</span>
+      ))}
+    </Fragment>
+  )) : source;
 }
 
-function CodePanel({ label, value, java = false }: { label: string; value: string; java?: boolean }) {
+function CodePanel({ label, value, language }: { label: string; value: string; language?: string }) {
   return (
     <div className="code-panel">
       <div className="code-bar">
@@ -53,7 +65,7 @@ function CodePanel({ label, value, java = false }: { label: string; value: strin
         <CopyButton value={value} label={label === 'Terminal' ? 'terminal commands' : label} />
       </div>
       <pre tabIndex={0} aria-label={label}>
-        <code>{java ? <JavaSource source={value} /> : value}</code>
+        <code><CodeSource key={value} source={value} label={label} language={language} /></code>
       </pre>
     </div>
   );
@@ -224,8 +236,8 @@ function LocalDevelopmentSetup() {
       <h3 id="native-postgres">Create a database without Docker</h3>
       <p>Install and start <a href="https://www.postgresql.org/download/">PostgreSQL</a> for Windows, macOS, or Linux. Save the administrator credentials and port from setup. In your database client, connect as that administrator to the <code>postgres</code> database on <code>localhost:5432</code>, adjusting the port if needed.</p>
       <p>Run the two statements for the app you want to try, one statement at a time. Run <code>CREATE DATABASE</code> outside any open transaction. Replace the quoted placeholder with a password you choose for that app’s database account.</p>
-      <CodePanel label="SQL for the persistent tracker" value={"CREATE ROLE tasks LOGIN PASSWORD 'replace-with-a-password';\nCREATE DATABASE tasks OWNER tasks;"} />
-      <CodePanel label="SQL for the booking lab" value={"CREATE ROLE booking LOGIN PASSWORD 'replace-with-a-password';\nCREATE DATABASE booking OWNER booking;"} />
+      <CodePanel label="SQL for the persistent tracker" language="sql" value={"CREATE ROLE tasks LOGIN PASSWORD 'replace-with-a-password';\nCREATE DATABASE tasks OWNER tasks;"} />
+      <CodePanel label="SQL for the booking lab" language="sql" value={"CREATE ROLE booking LOGIN PASSWORD 'replace-with-a-password';\nCREATE DATABASE booking OWNER booking;"} />
       <p>Reconnect using the new database name, app role, and password. Flyway creates the app’s tables on its first start. If you already have a hosted PostgreSQL database, use a dedicated database and a role with permission to create tables in its schema. Use the provider’s JDBC host, port, and TLS settings in the app’s database URL.</p>
     </>
   );
@@ -433,7 +445,7 @@ function Lesson({ lesson, nextLesson }: { lesson: LessonContent; nextLesson?: Le
           <h2 id={`${example.id}-title`}>{example.title}</h2>
           <p>{example.description}</p>
           {example.files.map(({ filename, source }) => (
-            <CodePanel key={filename} label={filename} value={source.trimEnd()} java={filename.endsWith('.java')} />
+            <CodePanel key={filename} label={filename} value={source.trimEnd()} />
           ))}
           <h3>Run it in your terminal</h3>
           {example.runIn ? (

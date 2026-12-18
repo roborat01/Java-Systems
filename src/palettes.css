@@ -36,8 +36,6 @@
   --terminal-prompt: #b7d99b;
   --terminal-focus: #c5e5aa;
   --terminal-shadow: #203b2929;
-  --syntax-keyword: #b5d9ee;
-  --syntax-string: #cce6a8;
 }
 
 :root[data-theme="navy"] {
@@ -77,8 +75,6 @@
   --terminal-prompt: #b4ccfa;
   --terminal-focus: #cbdaff;
   --terminal-shadow: #263d6533;
-  --syntax-keyword: #b8d7fd;
-  --syntax-string: #d9c9fc;
 }
 
 :root[data-mode="dark"] {
