@@ -59,7 +59,7 @@ The [booking lab](examples/booking-lab/README.md) demonstrates a database-enforc
 
 ## Run the inventory sample
 
-The [Inventory README](examples/inventory/README.md) explains how to try the React mock app. The [Plain Java inventory API guide](examples/inventory-api/README.md) connects the same UI to PostgreSQL. Both projects are downloadable at `/lessons/inventory-and-plain-java` and share the [API contract](examples/inventory/API.md).
+The [Inventory README](examples/inventory/README.md) explains how to try the React mock app. The [Plain Java API](examples/inventory-api/README.md) and [Spring Boot API](examples/inventory-api-spring/README.md) connect the same UI to PostgreSQL. Downloads are available in the inventory lessons, and both backends implement the [shared API contract](examples/inventory/API.md).
 
 ## Deploy to Vercel
 

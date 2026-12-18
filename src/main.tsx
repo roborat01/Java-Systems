@@ -444,6 +444,18 @@ const lessonSetups = new Map([
       <p>Open <a href="http://localhost:5175">localhost:5175</a>. Sign up as a normal user or use <code>admin</code> / <code>admin</code> when the local seed is enabled. Try adding a product and its photo, restart the Java server, then check that both are still there.</p>
     </>
   ) }],
+  ['inventory-and-spring-boot', { id: 'inventory-spring-setup', title: 'Switch the inventory to Spring Boot', content: (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="React inventory app" filename="inventory.zip" />
+        <ProjectDownload title="Spring Boot inventory API" filename="inventory-api-spring.zip" />
+      </div>
+      <p>Stop the plain Java API if it is running. Follow the Spring Boot README to reuse the PostgreSQL database and the absolute path to your existing image directory, or set up a new database. Start the Spring Boot JAR and check <a href="http://127.0.0.1:8088/api/health">the health endpoint</a>.</p>
+      <p>In the React project, use the same <code>.env.local</code> setting as before. Run <code>npm ci</code> and <code>npm run dev</code> if the frontend is stopped.</p>
+      <CodePanel label=".env.local" value="VITE_INVENTORY_SOURCE=api" />
+      <p>Open <a href="http://localhost:5175">localhost:5175</a>. With the same database and image location, the Spring Boot server can read the accounts, products, and photos created in Phase 2.</p>
+    </>
+  ) }],
   ['spring-boot-and-quarkus', { id: 'quarkus-setup', title: 'Build both examples', content: <QuarkusSetup /> }],
 ]);
 

@@ -26,6 +26,14 @@ const projects = [
     extra: { 'API.md': join(courseRoot, 'examples', 'inventory', 'API.md') },
   },
   {
+    name: 'inventory-api-spring',
+    files: ['.gitignore', 'README.md', 'pom.xml'],
+    extra: {
+      'API.md': join(courseRoot, 'examples', 'inventory', 'API.md'),
+      'check-inventory.mjs': join(courseRoot, 'examples', 'inventory-api', 'check-inventory.mjs'),
+    },
+  },
+  {
     name: 'task-api',
     files: ['.gitignore', 'README.md', 'pom.xml'],
     extra: taskApiFiles,
