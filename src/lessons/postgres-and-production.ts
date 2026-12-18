@@ -8,8 +8,11 @@ export const postgresAndProduction: Lesson = {
   category: 'Backend development',
   description: 'Persist private tasks, compare JDBC with Spring Data JPA, and diagnose failed requests with logs and health checks.',
   review: [
+    { slug: 'libraries-and-dependencies', section: 'spring-managed-versions', concept: 'Managed versions and runtime scope', explanation: 'The Spring Boot parent manages the PostgreSQL driver version. Maven includes the driver at runtime.' },
     { slug: 'local-development', section: 'native-postgres', concept: 'Local PostgreSQL setup', explanation: 'Connect to a local or existing PostgreSQL server and verify the role that Flyway will use to create tables.' },
     { slug: 'interfaces-and-inheritance', section: 'compose-notifier', concept: 'OOP and interfaces', explanation: 'TaskService depends on the TaskRepository interface. Spring Data provides its implementation.' },
+    { slug: 'backend-patterns', section: 'repository', concept: 'Repository', explanation: 'TaskRepository gives the service owner-scoped queries without exposing JDBC details.' },
+    { slug: 'backend-patterns', section: 'dto', concept: 'Data Transfer Object (DTO)', explanation: 'The API turns each stored TaskEntity into a Task response record before serializing it.' },
     { slug: 'classes-and-objects', section: 'task-lifecycle', concept: 'Encapsulation', explanation: 'TaskEntity exposes markComplete() as the operation that changes its private completion state.' },
     { slug: 'dependency-injection-and-singleton', section: 'singleton-scope', concept: 'Shared Spring beans', explanation: 'Spring injects the repository into a singleton-scoped service. Request-specific task state lives in PostgreSQL.' },
     { slug: 'factory-pattern', section: 'simple-factory', concept: 'Client factories', explanation: 'React creates the HTTP client with createHttpClient and supplies the signed-in account’s token for requests.' },

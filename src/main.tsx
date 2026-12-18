@@ -383,6 +383,25 @@ function QuarkusSetup() {
 const lessonSetups = new Map([
   ['running-java', { id: 'jdk-setup', title: 'Set up your JDK', content: <JdkSetup /> }],
   ['maven-and-junit', { id: 'maven-setup', title: 'Set up the Maven project', content: <MavenSetup /> }],
+  ['patterns-across-languages', { id: 'pattern-guide', title: 'What to learn first', content: (
+    <>
+      <p>Refactoring.Guru’s TypeScript and Java catalogs share the same 22 patterns. This course already covers those 22 and <a href={lessonPath('behavioral-patterns-decisions', 'interpreter')}>Interpreter</a>, the remaining classic Gang of Four pattern. Browse the <a href="https://refactoring.guru/design-patterns/typescript">TypeScript catalog</a> and the <a href="https://refactoring.guru/design-patterns/java">Java catalog</a> for more examples.</p>
+      <ul className="lesson-steps">
+        <li>Start with <strong>factories, Adapter, and Strategy</strong>. They help you switch implementations, integrate an API with a different interface, and pass in a rule that can change.</li>
+        <li>Read <strong>Flyweight</strong> when repeated data creates measurable memory pressure, <strong>Visitor</strong> when you need several operations on a stable set of object types, and <strong>Interpreter</strong> when you have a small expression language to evaluate.</li>
+      </ul>
+      <h3>Run the comparisons</h3>
+      <p>Save each file with the name shown. Run either language’s commands in that folder, or run both and check that they print the same output. Use <a href={lessonPath('running-java', 'jdk-setup')}>JDK 21</a> for Java. For TypeScript, use Node.js and run <code>npm install --save-dev typescript</code> once in your practice folder if it has no TypeScript compiler.</p>
+    </>
+  ) }],
+  ['libraries-and-dependencies', { id: 'read-a-pom', title: 'Read a Maven dependency', content: (
+    <>
+      <p>The JDK already provides libraries such as <code>java.util</code> for collections. To use a third-party library like Jackson, declare it as a dependency in <code>pom.xml</code>, much as you would in <code>package.json</code> for a React project. Maven downloads the artifact and makes it available on the appropriate classpath.</p>
+      <p>Maven coordinates use <code>groupId</code>, <code>artifactId</code>, and <code>version</code>. Dependencies you list are direct. Dependencies brought in by those libraries are transitive. The Maven Dependency Plugin provides <code>mvn dependency:tree</code> to show the resolved set and where each dependency comes from.</p>
+      <p>Use <a href={lessonPath('maven-and-junit', 'maven-setup')}>JDK 21 and Maven</a>. Download each backend as you reach its example and open a terminal in the folder with its <code>pom.xml</code>. Maven may need internet access the first time it resolves the libraries.</p>
+      <p>Before adding a library, check its documentation, license, maintenance, and release history. Prefer versions managed by your framework where available. Review the dependency tree and run the project’s tests after updates. <a href="https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html">Maven’s dependency guide</a> explains version resolution and scopes.</p>
+    </>
+  ) }],
   ['local-development', { id: 'local-setup', title: 'Choose a local setup', content: <LocalDevelopmentSetup /> }],
   ['http-and-api-contracts', { id: 'http-setup', title: 'Start a task API', content: (
     <p>Follow the <a href={lessonPath('react-and-plain-java', 'local-setup')}>plain Java setup</a> to start the task API on port 8080. On Windows, use <code>curl.exe</code> if PowerShell treats <code>curl</code> as an alias.</p>

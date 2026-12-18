@@ -28,6 +28,7 @@ export const reactAndQuarkus: Lesson = {
     },
   ],
   review: [
+    { slug: 'libraries-and-dependencies', section: 'quarkus-bom', concept: 'Quarkus BOM', explanation: 'The BOM manages compatible dependency versions. The REST Jackson extension supplies JSON support.' },
     { slug: 'http-and-api-contracts', section: 'get-request', concept: 'HTTP and CORS', explanation: 'React uses GET and reads the same task-array JSON from a separate origin.' },
     { slug: 'records-and-immutability', section: 'task-views', concept: 'Records and immutability', explanation: 'The Task record provides the fields React renders.' },
     { slug: 'dependency-injection-and-singleton', section: 'constructor-injection', concept: 'Constructor injection', explanation: 'Quarkus CDI supplies the configured sample title to TaskResource.' },

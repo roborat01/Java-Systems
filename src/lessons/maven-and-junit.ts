@@ -8,6 +8,9 @@ export const mavenAndJUnit: Lesson = {
   title: 'Maven and JUnit',
   category: 'Java tooling',
   description: 'Build a small Java project and verify its task rules with unit tests.',
+  review: [
+    { slug: 'libraries-and-dependencies', section: 'direct-and-transitive', concept: 'Dependencies and scopes', explanation: 'Compare JUnit’s test scope with the Jackson libraries the task API needs to run.' },
+  ],
   examples: [
     {
       id: 'test-completion',

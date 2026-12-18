@@ -8,7 +8,7 @@ import type { Lesson } from './types';
 export const dependencyInjection: Lesson = {
   slug: 'dependency-injection-and-singleton',
   title: 'Dependency injection and singleton scope',
-  category: 'Object-oriented design',
+  category: 'Design patterns',
   description: 'Pass dependencies into an object explicitly and decide when an instance should be shared.',
   examples: [
     javaExample(
@@ -33,8 +33,11 @@ export const dependencyInjection: Lesson = {
 export const factoryPattern: Lesson = {
   slug: 'factory-pattern',
   title: 'Factory pattern',
-  category: 'Object-oriented design',
+  category: 'Design patterns',
   description: 'Centralize object creation behind an interface, then compare a simple factory with Factory Method.',
+  review: [
+    { slug: 'patterns-across-languages', section: 'compare-factories', concept: 'Factory in TypeScript and Java', explanation: 'Run the same mock and demo reader selection in both languages.' },
+  ],
   examples: [
     javaExample(
       'simple-factory',
