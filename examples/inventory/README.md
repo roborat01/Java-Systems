@@ -1,4 +1,4 @@
-# Inventory · Phase 1
+# Inventory · React frontend
 
 A React and TypeScript inventory app with a dashboard, a searchable product list, product details and editing, sign-in, sign-up, and profile editing. Admins also have a Users page for creating, updating, and deleting accounts.
 
@@ -22,13 +22,17 @@ Open [localhost:5175](http://localhost:5175). The local demo login is **admin / 
 
 Use `npm run build` to build the standalone frontend. To reset the demo, clear this site’s data in your browser and reload. This removes locally stored accounts, inventory changes, and photos.
 
+## Connect to the Plain Java backend
+
+Download the Plain Java inventory API from the course, or open [its project guide](../inventory-api/README.md) in the repository. Start its PostgreSQL database and Java server. In this React project, set `VITE_INVENTORY_SOURCE=api` in `.env.local`, then restart Vite and open [localhost:5175](http://localhost:5175). This mode starts with the data from the Java backend. Check for **Java API** in the workspace header.
+
 ## Four-phase plan
 
 | Phase | Status | Work |
 | --- | --- | --- |
 | 1. React with mock data | Available | Implement the screens, simulate roles and uploads, and write the shared API contract. |
-| 2. Plain Java | Planned | Implement the HTTP contract with the JDK HTTP server, JDBC, PostgreSQL migrations, server-side sessions, and local image storage. |
+| 2. Plain Java | Available | Run the HTTP contract with the JDK HTTP server, JDBC, PostgreSQL migrations, server-side sessions, and local image storage. |
 | 3. Spring Boot | Planned | Rebuild the backend with Spring MVC, Spring Security, and Spring Data JPA. Run the same frontend and contract checks. |
 | 4. Quarkus | Planned | Rebuild the same inventory endpoints with Quarkus REST, CDI, and Hibernate ORM. Compare the workflow with the Plain Java and Spring Boot versions. |
 
-Start with the [API contract](API.md) and the [client interface](src/inventory.ts). The UI calls that interface. Phase 1 supplies an in-browser implementation, so its simulated authentication is suitable only for practice. The Java phases will move credentials, permissions, and persistence behind the server.
+Start with the [API contract](API.md) and the [client interface](src/inventory.ts). The UI calls that interface in either mode. The browser mock is suitable for practice. In API mode, the Java server enforces account permissions and stores its own data.

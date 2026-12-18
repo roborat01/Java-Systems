@@ -431,6 +431,19 @@ const lessonSetups = new Map([
       <p>Open <a href="http://localhost:5175">localhost:5175</a>. Sign in as the local demo admin with <code>admin</code> / <code>admin</code>, or create a normal account. You can run the entire demo without Docker or a Java backend.</p>
     </>
   ) }],
+  ['inventory-and-plain-java', { id: 'inventory-java-setup', title: 'Connect the inventory to Java', content: (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="React inventory app" filename="inventory.zip" />
+        <ProjectDownload title="Plain Java inventory API" filename="inventory-api.zip" />
+      </div>
+      <p>Extract both projects. Follow the Java API README to create the PostgreSQL database and role, set the database password, and enable the demo admin. Start the API and check <a href="http://127.0.0.1:8088/api/health">the health endpoint</a> for an <code>UP</code> status.</p>
+      <p>In the React project, save this setting in <code>.env.local</code>.</p>
+      <CodePanel label=".env.local" value="VITE_INVENTORY_SOURCE=api" />
+      <CodePanel label="Terminal" value={'npm ci\nnpm run dev'} />
+      <p>Open <a href="http://localhost:5175">localhost:5175</a>. Sign up as a normal user or use <code>admin</code> / <code>admin</code> when the local seed is enabled. Try adding a product and its photo, restart the Java server, then check that both are still there.</p>
+    </>
+  ) }],
   ['spring-boot-and-quarkus', { id: 'quarkus-setup', title: 'Build both examples', content: <QuarkusSetup /> }],
 ]);
 

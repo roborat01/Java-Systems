@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AuthForm, messageFrom, ProductForm, ProfileForm, UserForm } from './forms';
+import { httpClient } from './http-client';
 import type { Product, User } from './inventory';
-import { mockClient as client } from './mock-client';
+import { mockClient } from './mock-client';
 import './styles.css';
 
 const formatNumber = new Intl.NumberFormat('en');
+const apiMode = import.meta.env.VITE_INVENTORY_SOURCE === 'api';
+const client = apiMode ? httpClient : mockClient;
 
 function currentPath() {
   return window.location.hash.slice(1) || '/';
@@ -62,7 +65,9 @@ function SignIn({ path, onSignIn }: { path: string; onSignIn: (user: User) => vo
           signUp={async input => { onSignIn(await client.signUp(input)); go('/'); }}
         />
         <p className="auth-links">{signup ? <a href="#/sign-in">Back to sign in</a> : <a href="#/sign-up">Create an account</a>}</p>
-        <div className="demo-note">{signup ? 'Use sample details for this local demo.' : <>Local demo admin <code>admin</code> / <code>admin</code></>}</div>
+        {!apiMode && (
+          <div className="demo-note">{signup ? 'Use sample details for this local demo.' : <>Local demo admin <code>admin</code> / <code>admin</code></>}</div>
+        )}
       </section>
     </main>
   );
@@ -329,7 +334,7 @@ function Workspace({ path, user, onUserChange, onSignOut }: {
         </div>
       </aside>
       <main className="workspace">
-        <div className="workspace-top"><span>Inventory workspace</span><span className="badge neutral">Local demo</span></div>
+        <div className="workspace-top"><span>Inventory workspace</span><span className="badge neutral">{apiMode ? 'Java API' : 'Local demo'}</span></div>
         {feedback && <div className={feedback.error ? 'error notice' : 'success notice'} role={feedback.error ? 'alert' : 'status'}>
           {feedback.text} <button type="button" className="text-button" onClick={() => setFeedback(null)}>Dismiss</button>
         </div>}
@@ -347,9 +352,17 @@ function App() {
     function refreshSession() {
       client.currentUser().then(setUser).catch(failure => setError(messageFrom(failure)));
     }
+    function endSession() {
+      setUser(null);
+      go('/sign-in');
+    }
     refreshSession();
     window.addEventListener('storage', refreshSession);
-    return () => window.removeEventListener('storage', refreshSession);
+    window.addEventListener('inventory-session-ended', endSession);
+    return () => {
+      window.removeEventListener('storage', refreshSession);
+      window.removeEventListener('inventory-session-ended', endSession);
+    };
   }, []);
   if (error) return <main className="auth-page"><p className="error" role="alert">{error}</p></main>;
   if (user === undefined) return <main className="auth-page"><p role="status">Loading inventory…</p></main>;

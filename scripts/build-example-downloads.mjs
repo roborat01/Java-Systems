@@ -21,6 +21,11 @@ const projects = [
       'package-lock.json', 'package.json', 'tsconfig.json', 'vite.config.ts'],
   },
   {
+    name: 'inventory-api',
+    files: ['.gitignore', 'README.md', 'pom.xml', 'check-inventory.mjs'],
+    extra: { 'API.md': join(courseRoot, 'examples', 'inventory', 'API.md') },
+  },
+  {
     name: 'task-api',
     files: ['.gitignore', 'README.md', 'pom.xml'],
     extra: taskApiFiles,

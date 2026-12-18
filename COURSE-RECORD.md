@@ -63,6 +63,7 @@ The course covers the 23 classic object-oriented patterns, plus Simple factory a
 | [Booking and concurrency](https://java-systems-livid.vercel.app/lessons/booking-and-concurrency) | Modular-monolith boundaries, booking races, idempotency, confirmation jobs, and a virtual-thread experiment. | [Booking lab README](examples/booking-lab/README.md) |
 | [Spring Boot and Quarkus](https://java-systems-livid.vercel.app/lessons/spring-boot-and-quarkus) | Compare the same read-only contract, packaging, and local startup. | [Comparison instructions](examples/task-read-quarkus/README.md) |
 | [Inventory with React and mock data](https://java-systems-livid.vercel.app/lessons/inventory-with-mock-data) | Dashboard, shared products, profile and product images, and admin user management. | [Inventory README](examples/inventory/README.md) |
+| [Inventory with React and plain Java](https://java-systems-livid.vercel.app/lessons/inventory-and-plain-java) | JDK HTTP server, PostgreSQL, server-side sessions, admin permissions, and local image storage. | [Inventory API README](examples/inventory-api/README.md) |
 
 The lesson app provides ZIP downloads and local run instructions for the sample projects. The React mock, plain Java, in-memory Spring Boot, and Quarkus samples can run without a database. The persistent tracker and booking lab can use local PostgreSQL, an existing PostgreSQL server, or Docker Compose.
 
@@ -73,11 +74,11 @@ The lesson app provides ZIP downloads and local run instructions for the sample 
 | Phase | Status | Practical outcome |
 | --- | --- | --- |
 | 1. React and mock data | Available | Try the user and admin workflows locally and read the [shared API contract](examples/inventory/API.md). |
-| 2. Plain Java backend | Planned | Replace the mock client with calls to the JDK HTTP server, JDBC, PostgreSQL, and local image storage. |
+| 2. Plain Java backend | Available | Run the same UI against the JDK HTTP server, JDBC, PostgreSQL, and local image storage. |
 | 3. Spring Boot backend | Planned | Run the same React UI against Spring MVC, Spring Security, and Spring Data JPA. |
 | 4. Quarkus backend | Planned | Run the same React UI against Quarkus REST, CDI, and Hibernate ORM. |
 
-**Next inventory phase:** Plain Java with PostgreSQL. Start with sessions and roles, then add product and user operations and image storage.
+**Next inventory phase:** Spring Boot. Keep the API contract and run the same inventory checks against the new implementation.
 
 ### 1. Build and verify a service
 
