@@ -456,6 +456,17 @@ const lessonSetups = new Map([
       <p>Open <a href="http://localhost:5175">localhost:5175</a>. With the same database and image location, the Spring Boot server can read the accounts, products, and photos created in Phase 2.</p>
     </>
   ) }],
+  ['inventory-and-quarkus', { id: 'inventory-quarkus-setup', title: 'Switch the inventory to Quarkus', content: (
+    <>
+      <div className="project-downloads">
+        <ProjectDownload title="React inventory app" filename="inventory.zip" />
+        <ProjectDownload title="Quarkus inventory API" filename="inventory-api-quarkus.zip" />
+      </div>
+      <p>Stop the earlier API if it is running. In the Quarkus download, follow the README to set the PostgreSQL password. If you have inventory data already, reuse that database and set <code>INVENTORY_IMAGE_DIR</code> to the absolute path of the existing image directory.</p>
+      <CodePanel label="Terminal" value={'mvn package\njava -jar target/quarkus-app/quarkus-run.jar'} />
+      <p>Check <a href="http://127.0.0.1:8088/api/health">the health endpoint</a>. Keep <code>VITE_INVENTORY_SOURCE=api</code> in React’s <code>.env.local</code> and open <a href="http://localhost:5175">localhost:5175</a>. If Vite is already running against port 8088, leave it running while you switch backends.</p>
+    </>
+  ) }],
   ['spring-boot-and-quarkus', { id: 'quarkus-setup', title: 'Build both examples', content: <QuarkusSetup /> }],
 ]);
 

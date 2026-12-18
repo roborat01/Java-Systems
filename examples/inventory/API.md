@@ -1,6 +1,6 @@
 # Inventory API contract
 
-The React inventory app uses an asynchronous client with the operations below. Phase 1 runs those operations in browser storage. Phase 2 implements the contract with the JDK HTTP server and PostgreSQL. Phase 3 provides the same HTTP routes with Spring Boot. The Quarkus phase will use the same contract.
+The React inventory app uses an asynchronous client with the operations below. Phase 1 runs those operations in browser storage. Plain Java, Spring Boot, and Quarkus implement the same HTTP routes and share a PostgreSQL schema.
 
 ## Accounts and access
 

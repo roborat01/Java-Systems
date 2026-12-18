@@ -65,6 +65,7 @@ The course covers the 23 classic object-oriented patterns, plus Simple factory a
 | [Inventory with React and mock data](https://java-systems-livid.vercel.app/lessons/inventory-with-mock-data) | Dashboard, shared products, profile and product images, and admin user management. | [Inventory README](examples/inventory/README.md) |
 | [Inventory with React and plain Java](https://java-systems-livid.vercel.app/lessons/inventory-and-plain-java) | JDK HTTP server, PostgreSQL, server-side sessions, admin permissions, and local image storage. | [Inventory API README](examples/inventory-api/README.md) |
 | [Inventory with React and Spring Boot](https://java-systems-livid.vercel.app/lessons/inventory-and-spring-boot) | Spring MVC, a Spring Security filter chain, Spring Data JPA, and switching backends with the same database and images. | [Spring Boot inventory guide](examples/inventory-api-spring/README.md) |
+| [Inventory with React and Quarkus](https://java-systems-livid.vercel.app/lessons/inventory-and-quarkus) | Quarkus REST, a cookie identity provider, Panache repositories, and switching from Spring Boot with the same API and data. | [Quarkus inventory guide](examples/inventory-api-quarkus/README.md) |
 
 The lesson app provides ZIP downloads and local run instructions for the sample projects. The React mock, plain Java, in-memory Spring Boot, and Quarkus samples can run without a database. The persistent tracker and booking lab can use local PostgreSQL, an existing PostgreSQL server, or Docker Compose.
 
@@ -77,9 +78,9 @@ The lesson app provides ZIP downloads and local run instructions for the sample 
 | 1. React and mock data | Available | Try the user and admin workflows locally and read the [shared API contract](examples/inventory/API.md). |
 | 2. Plain Java backend | Available | Run the same UI against the JDK HTTP server, JDBC, PostgreSQL, and local image storage. |
 | 3. Spring Boot backend | Available | Run the same React UI against Spring MVC, Spring Security, and Spring Data JPA. |
-| 4. Quarkus backend | Planned | Run the same React UI against Quarkus REST, CDI, and Hibernate ORM. |
+| 4. Quarkus backend | Available | Run the same React UI against Quarkus REST, CDI, Quarkus Security, and Panache. |
 
-**Next inventory phase:** Quarkus. Keep the API contract and run the same inventory checks against the new implementation.
+**Inventory sample series complete.** The same React frontend runs with mock data or any of the three Java backends. The [shared checker](examples/inventory-api/check-inventory.mjs) lets readers verify each backend against the same behavior.
 
 ### 1. Build and verify a service
 

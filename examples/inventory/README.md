@@ -24,7 +24,7 @@ Use `npm run build` to build the standalone frontend. To reset the demo, clear t
 
 ## Connect to a Java backend
 
-Choose the [Plain Java API](../inventory-api/README.md) or the [Spring Boot API](../inventory-api-spring/README.md) from the course downloads. Start its PostgreSQL database and Java server. In this React project, set `VITE_INVENTORY_SOURCE=api` in `.env.local`, then restart Vite and open [localhost:5175](http://localhost:5175). Check for **Java API** in the workspace header. Both backends use port 8088 by default, so stop one before starting the other.
+Choose the [Plain Java API](../inventory-api/README.md), [Spring Boot API](../inventory-api-spring/README.md), or [Quarkus API](../inventory-api-quarkus/README.md) from the course downloads. Start its PostgreSQL database and Java server. In this React project, set `VITE_INVENTORY_SOURCE=api` in `.env.local`, then restart Vite and open [localhost:5175](http://localhost:5175). Check for **Java API** in the workspace header. All three backends use port 8088 by default, so stop the running one before switching.
 
 ## Four-phase plan
 
@@ -33,6 +33,6 @@ Choose the [Plain Java API](../inventory-api/README.md) or the [Spring Boot API]
 | 1. React with mock data | Available | Implement the screens, simulate roles and uploads, and write the shared API contract. |
 | 2. Plain Java | Available | Run the HTTP contract with the JDK HTTP server, JDBC, PostgreSQL migrations, server-side sessions, and local image storage. |
 | 3. Spring Boot | Available | Run the same frontend with Spring MVC, Spring Security, and Spring Data JPA. Use the same contract checks and reuse the database and image directory. |
-| 4. Quarkus | Planned | Rebuild the same inventory endpoints with Quarkus REST, CDI, and Hibernate ORM. Compare the workflow with the Plain Java and Spring Boot versions. |
+| 4. Quarkus | Available | Run the same inventory endpoints with Quarkus REST, CDI, Quarkus Security, and Hibernate ORM with Panache. Reuse the database, image directory, and shared contract checker. |
 
 Start with the [API contract](API.md) and the [client interface](src/inventory.ts). The UI calls that interface in either mode. The browser mock is suitable for practice. In API mode, the Java server enforces account permissions and stores its own data.
